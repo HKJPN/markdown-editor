@@ -188,7 +188,7 @@ To protect local storage capacity, image insertion is subject to the following l
 
 | Item | Details |
 | --- | --- |
-| Maximum size | Under 300 KB |
+| Maximum size | 300 KB or less |
 | Supported formats | PNG, JPEG, WebP, etc. |
 | Unsupported formats | SVG |
 
@@ -500,7 +500,7 @@ To protect an exported HTML file with a passphrase, choose **File > Export... > 
 
 If you forget the passphrase, the protected data cannot be recovered.
 
-For important documents, keep a separate Markdown backup (`.md`) in a secure location (see "13-18. Long-term access and compatibility of encrypted files" for details on managing passwords for long-term storage).
+For important documents, keep a separate Markdown backup (`.md`) in a secure location. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage and password management guidance.
 
 ### 6-6. Restoring from History
 
@@ -512,7 +512,7 @@ When editing in multiple tabs, work history is managed independently for each ta
 
 Running **Clear Local Data** also deletes History.
 
-Do not rely on History as your only backup for important documents.
+Keep a Markdown copy of important documents. See [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file).
 
 ### 6-7. Saving behavior depends on your OS and browser
 
@@ -579,7 +579,7 @@ Recipients of the file can instantly resume editing simply by opening it in a we
 > No password is needed to open and view a Restricted Viewer file. The password you set is only used when you **restore** the original Markdown back into MD//WORKS for re-editing — it is not required for viewing.
 <br clear="all">
 
-For important documents intended for long-term storage, see "13-18. Long-term access and compatibility of encrypted files" for guidance on keeping the original Markdown file, the password, and the HTML file of the MD//WORKS version used.
+For long-term storage guidance, see [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files).
 
 
 ### 7-2. Printing or Saving as PDF
@@ -965,7 +965,7 @@ The following comparison illustrates how different AI browsers interact with MD/
 
 #### For users looking for smooth mobile integration
 
-In our testing, **Leo in Brave Browser** provides the most seamless and effective experience for iPad users. Because it captures a snapshot of your document structure when opened, it is perfect for full-document proofreading, summarization, and consistency checks on your iPad. If you need to have the AI recognize an updated document, simply launch a new instance of Leo.
+On iPad, use **Leo in Brave Browser** to review a complete draft. Reopen Leo after editing so it can read the updated text.
 
 ---
 
@@ -990,7 +990,7 @@ Follow the same steps if you see **⚠ AutoSave unavailable**. For details on th
 
 Open the Files app and check the folder you selected in **Save to Files**. If you downloaded the file, check your browser’s Downloads folder.
 
-**Auto encrypted** protects drafts stored in the browser (see "6-4. Understanding Local Draft Protection"). To save a copy, choose **File > Share (⌘S)** and then **Save to Files**.
+If the file is still missing, choose **File > Share (⌘S)** and then **Save to Files**. Check the destination folder. See [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file) for the full procedure.
 
 ### 13-3. Cannot Save Directly to the Cloud
 
@@ -1019,7 +1019,7 @@ In the editor, the Home / End keys move the cursor to the beginning or end of th
 
 ### 13-6. I cannot insert an image
 
-Ensure the image is under 300 KB and is a PNG, JPEG, or WebP. SVG files and large files are restricted for security and storage reasons.
+If the image is too large, compress it to **300 KB or less**. If it is an SVG, convert it to PNG, JPEG, or WebP before inserting it.
 
 ### 13-7. Preview is not displayed
 
@@ -1086,11 +1086,15 @@ If a Standalone App or protected HTML file does not open correctly, update the b
 
 ### 13-16. I forgot my Private Storage passphrase
 
-Drafts protected by Private Storage cannot be recovered without the passphrase. Always keep manual `.md` backups (see "13-18" for general long-term storage guidance).
+Drafts and history protected by Private Storage cannot be recovered without the passphrase.
+
+If you saved a separate Markdown file (`.md`), open it to continue working. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage guidance.
 
 ### 13-17. I forgot my Private App passphrase
 
-HTML files created with **File > Export... > Password-protected App** require the original passphrase to decrypt. Before exporting, keep a separate copy of the original Markdown document in a secure location (see section 13-18).
+A **Password-protected App** HTML file requires the original passphrase to decrypt.
+
+If you saved the original Markdown file separately, open it to continue working. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage guidance.
 
 ### 13-18. Long-term access and compatibility of encrypted files
 
