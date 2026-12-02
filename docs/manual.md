@@ -25,7 +25,7 @@ Depending on your browser or operating system, some shortcuts may conflict with 
 
 MD//WORKS can be used in four distinct ways.
 
-1. **Installable PWA:** Open the [MD//WORKS site](https://hkjpn.github.io/markdown-editor/) in a supported browser such as Chrome and use its install command (see below). This is a particularly recommended method if you want to integrate it with the OS and have it function like a native app, such as launching MD//WORKS by double-clicking a file.
+1. **Installable PWA:** Install MD//WORKS from the [MD//WORKS site](https://hkjpn.github.io/markdown-editor/) in a supported browser to run it in its own window. See [1-1-1](#chrome-pwa-install) for the Chrome installation steps.
 2. **Regular web page:** Open the [MD//WORKS site](https://hkjpn.github.io/markdown-editor/) in a normal browser tab. No installation is required.
 3. **Local single-file HTML edition:** Open a downloaded `index.html` file in a browser. This is the edition that runs from one HTML file and is recommended if you want to continue using it even when offline.
 4. **Microsoft Store App:** This method involves installing from the Microsoft Store and is recommended for beginners.<br>👉[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Download-blue?logo=microsoft)](https://apps.microsoft.com/detail/9PG3HQ7XC50T?hl=ja&gl=JP&ocid=pdpshare)<br>
@@ -33,6 +33,7 @@ MD//WORKS can be used in four distinct ways.
 > ⚠️ Limitation for Microsoft Store users:
 > Since the Microsoft Store app runs as an Edge-based PWA, advanced AI tools like Gemini in Chrome are unavailable. For the complete AI-assisted writing experience, please access the Web Version via Google Chrome or Brave.
 
+<a id="chrome-pwa-install"></a>
 #### 1-1-1. Install MD//WORKS as a PWA in Chrome <img src="./images/GoogleIcon.jpg" alt="Image:icon" width="20">
 
 1. Open the [MD//WORKS Editor website](https://hkjpn.github.io/markdown-editor/) in Chrome.
@@ -44,7 +45,7 @@ MD//WORKS can be used in four distinct ways.
 
 4. To continue working in a regular Chrome tab without losing your current document, open the app window menu **(⋮)** and select **Open in Chrome**. This is especially useful when you want to use browser-integrated AI features such as Gemini in Chrome. To return to the installed app, use **Open in app** from the Chrome address bar.
 
-5. On Windows and macOS, installing MD//WORKS as a PWA via a Chromium-based browser enables file association. Once set up, you can open files directly in MD//WORKS by **double-clicking** them or choosing **'Open with'**.
+5. To open files directly from your operating system, see [2-2. Opening an Existing File](#2-2-opening-an-existing-file) for supported environments and file association requirements.
 <br><img src="./images/icon2s.png" alt="Image:icon" width="90">
 
 > 💡 Creating an **Open as window** shortcut for a local HTML file is not the same as installing the PWA from the [MD//WORKS site](https://hkjpn.github.io/markdown-editor/). That shortcut does not provide the PWA's OS File Handler associations.
@@ -56,7 +57,7 @@ See [Appendix 4](#appendix-4-chrome-uninstall) for Chrome and [Appendix 5](#appe
 
 ### 1-2. Supported Environments
 
-The regular web edition is compatible with a wide range of modern browsers. Please refer to [save behavior by OS and browser](#save-behavior) for detailed differences in saving behavior across various OS and browser combinations. For best results, use the latest browser. PWA installation and OS file association support depend on the browser and OS; Firefox and Safari are not guaranteed to provide the Windows Chrome PWA File Handler behavior.
+The regular web edition is compatible with a wide range of modern browsers. Please refer to [save behavior by OS and browser](#save-behavior) for detailed differences in saving behavior across various OS and browser combinations. For best results, use the latest browser. PWA installation and OS file association support depend on the browser and OS. See [2-2. Opening an Existing File](#2-2-opening-an-existing-file) for file association requirements.
 
 * **Device Requirements:** PC (Windows/Linux), Mac, iPad, Android tablets, Chromebook, etc., capable of running a modern web browser.
 * **Screen Size:** A tablet-sized screen or larger is required. Almost all features can also be used on iPhones and Android smartphones by switching to landscape mode or using an external display.
@@ -111,7 +112,7 @@ Depending on the current state of the document, you may also be prompted to save
 
 Use **File > Open (Ctrl+O / ⌘O)** or the title-bar **Open** button. The normal Open command accepts `.md`, `.txt`, `.markdown`, `.html`, and `.htm` as text-based input.
 
-In a **supported Chrome PWA installed on Windows/Mac**, after the OS association is configured, `.md`, `.markdown`, and `.txt` files can be sent to MD//WORKS by double-clicking them in Explorer or using **Open with**. `.html` and `.htm` are not registered as OS File Handler types.
+In a **supported Chrome PWA installed on Windows/Mac**, after the OS association is configured, `.md`, `.markdown`, and `.txt` files can be sent to MD//WORKS by double-clicking them in your file manager or using **Open with**. `.html` and `.htm` are not registered as OS File Handler types. Support in other Chromium-based browsers depends on the environment. Firefox and Safari may behave differently from the installed Chrome PWA on Windows.
 
 The design is one document per window. Opening another file from the OS is intended to create a new PWA window rather than silently replacing a document being edited. If one launch sends multiple files to the same window, none are opened and a notification is shown.
 
@@ -175,7 +176,7 @@ To protect local storage capacity, image insertion is subject to the following l
 
 | Item | Details |
 | --- | --- |
-| Maximum size | Under 300 KB |
+| Maximum size | 300 KB or less |
 | Supported formats | PNG, JPEG, WebP, etc. |
 | Unsupported formats | SVG |
 
@@ -504,7 +505,7 @@ To protect an exported HTML file with a passphrase, choose **File > Export... > 
 | Password-protected App | Exports the current document as a passphrase-protected HTML file | The exported HTML file |
 
 If you forget the passphrase, the protected data cannot be recovered.  
-For important documents, keep a separate Markdown backup (`.md`) in a secure location (see "13-18. Long-term access and compatibility of encrypted files" for details on managing passwords for long-term storage).
+For important documents, keep a separate Markdown backup (`.md`) in a secure location. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage and password management guidance.
 
 ### 6-6. Restoring from History
 
@@ -518,7 +519,7 @@ When an installed Windows PWA is first launched with an OS-selected file and an 
 When editing in multiple tabs, work history is managed independently for each tab's Workspace. After restarting MD//WORKS, saved history from all Workspaces is shown together for review and recovery. Once editing begins in a tab, only that tab's history is displayed. Saved history entries show the actual file name confirmed at the time of saving.
 
 Running **Clear Local Data** also deletes History.  
-Do not rely on History as your only backup for important documents.
+Keep a Markdown copy of important documents. See [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file).
 
 <a id="save-behavior"></a>
 ### 6-7. Saving behavior depends on your browser
@@ -581,7 +582,7 @@ Recipients of the file can instantly resume editing simply by opening it in a we
 > 
 > No password is needed to open and view a Restricted Viewer file. The password you set is only used when you **restore** the original Markdown back into MD//WORKS for re-editing — it is not required for viewing.
 <br clear="all">
-For important documents intended for long-term storage, see "13-18. Long-term access and compatibility of encrypted files" for guidance on keeping the original Markdown file, the password, and the HTML file of the MD//WORKS version used.
+For long-term storage guidance, see [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files).
 
 
 ### 7-2. Printing or Saving as PDF
@@ -959,8 +960,8 @@ MD//WORKS can be used with several browser-based AI assistants. This section exp
 2. **Open Gemini**  
    Launch Gemini from the browser side panel, the toolbar button, or the “Ask Gemini” option. If you are launching MD//WORKS from the app, select 'Open in Chrome' from the menu (︙) in the top right corner of the screen, return to the browser tab, and then launch it from 'Ask Gemini'."
 
-3. **Ask Gemini to review or summarize your document**  
-   With MD//WORKS open, you can ask Gemini to proofread, summarize, translate, or review your document. You can work with the entire document, or select only a specific section. In many cases, simply selecting text with the cursor is enough to limit the scope of the AI request, without copying and pasting the text manually.
+3. **Ask Gemini about your document**
+   With MD//WORKS open, ask about the whole document or select the relevant text with the cursor before sending your request. See [12-2. Example Use Cases](#12-2-example-use-cases) for prompts you can use.
 
 > Note: The availability and behavior of Gemini in Chrome may vary depending on your Chrome version, Google Account, region, plan, and organizational settings.
 
@@ -969,8 +970,8 @@ MD//WORKS can be used with several browser-based AI assistants. This section exp
 1. **Open Leo from Brave Browser**  
    No login is required. Click the AI chat icon on the right side of the address bar, or open it from the “…” menu.
 
-2. **Ask Leo to review or summarize your document**  
-   With MD//WORKS open, you can ask Leo to proofread, summarize, translate, or review the current document. You can also select a specific section and ask Leo to work only on that part. As with Gemini, this can often be done by selecting the relevant text directly, without manual copy and paste.
+2. **Ask Leo about your document**
+   With MD//WORKS open, ask about the whole document or select the relevant text with the cursor before sending your request. See [12-2. Example Use Cases](#12-2-example-use-cases) for prompts you can use.
 
 > In our testing, Leo worked smoothly with MD//WORKS, including on mobile environments such as iPad. It was able to read the page structure with a level of accuracy close to the desktop version, even when the HTML structure was relatively complex or imperfect. Brave may therefore be a useful option when you want AI assistance without relying on a Google account, or when you want a more privacy-oriented browser environment.
 
@@ -1036,10 +1037,7 @@ The following comparison is based on our own testing with MD//WORKS. The behavio
 
 #### For Users Who Want a Smooth and Easy AI Writing Environment
 
-Our testing confirms that MD//WORKS features high compatibility and seamless performance with Google Chrome’s Gemini and Brave’s Leo. Due to the differences in how they recognize context (Real-time Context Awareness), we recommend choosing the right tool for your specific task:
-
-* **Gemini in Chrome (for real-time assistance):** Updates instantly as you type or select text, making it ideal for targeted rewriting, fine-tuning expressions, and partial edits while you actively write.
-* **Leo in Brave Browser (for overall reviews):** Analyzes a snapshot of the document when the sidebar is opened. This makes it perfect for full-document proofreading, summarization, consistency checks, and structural reviews once a draft is complete. It also offers stable performance on mobile devices like iPads.
+Choose **Gemini in Chrome** for targeted revisions as you write. Choose **Leo in Brave** for a review of a complete draft, including on iPad. After editing the document, reopen Leo so it can read the updated text.
 
 #### For Strict Security and Corporate Policies
 
@@ -1059,7 +1057,7 @@ This section covers common issues and how to resolve them.
 
 * **The PWA install command is missing:** Open the HTTPS public site in Chrome or another supported browser. A local `file://` HTML file has a different installation path, and its **Open as window** shortcut is not an OS File Handler PWA. Names and availability vary by version and management policy.
 * **Double-clicking `.md` does not open MD//WORKS, or uses another Chrome profile:** Check Windows file associations and confirm that the associated profile is the one where the PWA was installed. Use **Open with** to select the intended MD//WORKS. PWA installations and Storage may be separated by profile.
-* **A non-UTF-8 file will not open:** Supported Windows PWA / File System Access paths reject potentially non-UTF-8 files, including some Shift-JIS files, for safety. The original is unchanged. Convert it to UTF-8 first. Complete BOM and newline preservation is not guaranteed.
+* **A non-UTF-8 file will not open:** The Windows PWA and supported file-opening methods warn you if a file cannot be read safely as UTF-8, as can happen with Shift-JIS. The original file is unchanged. Convert the file to UTF-8, then open it again. See [2-2. Opening an Existing File](#2-2-opening-an-existing-file) for the affected opening methods and details about BOMs and line endings.
 * **“⚠ AutoSave unavailable” appears:** Browser AutoSave has failed. Save the document explicitly with **File > Save (Ctrl+S / ⌘S)**. For details on the warning and exit confirmation, see [6-3. Checking Save Status](#6-3-checking-save-status).
 
 ### 13-1. The title bar shows “Unsaved”
@@ -1073,10 +1071,9 @@ After the file is saved, the indicator returns to **Saved**.
 
 ### 13-2. I saved the document, but I cannot find the file
 
-First, check your browser’s default Downloads folder.  
-Saving and export operations follow your browser’s download settings. Also confirm that the name in the file name field matches the downloaded file.
+If you chose a destination folder, check that folder. If your browser downloaded the file, check its Downloads folder. Confirm that the name in the file name field matches the saved file.
 
-Remember that **Auto encrypted** only protects drafts and history stored in the browser. It does not create a `.md` file on your computer (see "6-4. Understanding Local Draft Protection" for details). To keep a regular file, use **File > Save (Ctrl+S / ⌘S)**.
+If the file is still missing and the document is open in the editor, save it again with **File > Save (Ctrl+S / ⌘S)**. If the menu shows **Download**, choose that option. See [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file) for the full procedure.
 
 ### 13-3. Cannot Save Directly to the Cloud
 
@@ -1113,11 +1110,11 @@ If drag-and-drop image insertion does not work, check the following:
 
 | Item to check | Solution |
 | --- | --- |
-| The image is too large | Compress it to under 300 KB |
+| The image is too large | Compress it to 300 KB or less |
 | The image is an SVG file | Convert it to PNG, JPEG, or WebP |
 | The file is not an image | Use a valid image file |
 
-To protect local storage capacity and improve security, MD//WORKS Editor does not accept images over 300 KB or SVG files (see "3-3. Inserting Images" for details).
+See [3-3. Inserting Images](#3-3-inserting-images) for supported formats and insertion steps.
 
 ### 13-7. Preview is not displayed
 
@@ -1211,11 +1208,13 @@ Creating and decrypting Private Apps works best in the latest desktop versions o
 
 If you forget your Private Storage passphrase, drafts and history protected by Private Storage cannot be recovered.
 
-For important documents, do not rely solely on Private Storage. Save a separate Markdown file (`.md`) to your computer.
+If you saved a separate Markdown file (`.md`), open it to continue working. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage guidance.
 
 ### 13-17. I forgot my Private App passphrase
 
-HTML files created with **File > Export... > Password-protected App** cannot be decrypted without the correct passphrase. If the passphrase is forgotten, the document cannot be recovered, so be sure to save the original Markdown document securely on your computer before exporting (see "13-18" for general long-term storage guidance).
+A **Password-protected App** HTML file requires the original passphrase to decrypt.
+
+If you saved the original Markdown file separately, open it to continue working. See [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files) for storage guidance.
 
 ### 13-18. Long-term access and compatibility of encrypted files
 
@@ -1500,9 +1499,11 @@ The local single-file HTML edition is not the PWA. Delete the HTML file and any 
 <a id="appendix-5-other-browsers"></a>
 ## Appendix 5: App-like Use and Uninstalling in Other Browsers
 
-Keep the three forms distinct: a web page, a PWA installed from the [MD//WORKS site](https://hkjpn.github.io/markdown-editor/), and a local HTML file opened in a window. Brave and Edge may provide their own install or shortcut commands and app-management removal. Safari on Mac/iPadOS provides OS-specific options such as **Add to Home Screen**.
+Brave and Edge may provide their own install or shortcut commands and app-management removal. Safari on Mac/iPadOS provides OS-specific options such as **Add to Home Screen**.
 
-Availability and UI depend on browser, OS, version, and policy. Other browsers are not guaranteed to reproduce Chrome PWA's Windows OS File Handler behavior. This PWA has no Service Worker, so installation does not guarantee fully offline startup. Use the local single-file HTML edition when local startup without network access is required.
+Availability and UI depend on browser, OS, version, and policy. See [1-1-1](#chrome-pwa-install) for how a local HTML shortcut differs from a PWA and [2-2. Opening an Existing File](#2-2-opening-an-existing-file) for OS file associations.
+
+The MD//WORKS PWA has no Service Worker, so installation does not guarantee fully offline startup. Use the local single-file HTML edition when local startup without network access is required.
 
 ## Appendix 6: AI Prompt Examples for Comprehensive Document Revision
 
