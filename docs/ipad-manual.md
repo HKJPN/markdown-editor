@@ -1,3 +1,5 @@
+This is the complete user manual. To learn the basics first, see the [Quick Start](https://github.com/HKJPN/markdown-editor/blob/main/docs/quick-start.md) guide.
+
 # MD//WORKS Editor User Manual (iPad)
 
 MD//WORKS Editor is a browser-based Markdown editor. Alongside the public web page, a local single-file HTML edition remains available and runs from one HTML file. It supports document creation, Markdown preview, file saving, exporting to HTML or PDF, saving as a standalone HTML file, and integration with browser-based AI tools. On iPad, setting the theme to "Midnight" makes handwriting input with Apple Pencil even more comfortable. Also, by utilizing the 'Files' app, file saving and sharing is as convenient as on a Mac or PC, and even safer due to the automatic backup history.
