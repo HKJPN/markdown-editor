@@ -1,3 +1,5 @@
+本書は取扱説明書です。まず基本操作だけ知りたい方は [Quick Start](https://github.com/HKJPN/markdown-editor/blob/main/docs/quick-start-ja.md)からご覧ください。
+
 # MD//WORKS Editor 取扱説明書 (iPad)
 
 MD//WORKS Editorはブラウザで動作し、文章作成、プレビュー、保存・書き出し、ブラウザAIなどに幅広く対応したMarkdownエディタです。公開Webページのほか、1つのHTMLファイルで動作するローカル単体HTML版も利用できます。iPadでは、黒背景の「Midnight」テーマに設定すると、Apple Pencilでの手書き入力が一段と快適になります。また、「ファイル」アプリを活用することでMacやPCと変わらない、あるいはそれ以上に安全で便利な **ファイル保存(共有)** が可能です。
