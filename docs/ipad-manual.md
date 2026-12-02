@@ -472,7 +472,9 @@ If you edit the document after saving, the status changes to **Unsaved**.
 
 Always check this status before closing the app or ending your work session.
 
-AutoSave health is separate from **Saved / Unsaved**. While it is failing, the status bar continuously shows **⚠ AutoSave unavailable**, and a toast reports the failure. Save explicitly through the normal iPad save/share flow. The badge returns to normal after AutoSave succeeds again.
+If AutoSave fails, the status bar shows **⚠ AutoSave unavailable** and a toast reports the failure. You can still save the document by choosing **File > Share (⌘S)** and then **Save to Files**. The file status (**Saved / Unsaved**) is separate from the warning, which clears when AutoSave succeeds again.
+
+The browser may show an exit confirmation only while AutoSave is failing and changes remain unsaved to a file. Whether it appears depends on iPadOS, the browser, and how you exit. Save a file before leaving the app.
 
 ### 6-4. Understanding Local Draft Protection
 
@@ -483,9 +485,7 @@ For stronger protection or to remove stored data, use the following features:
 * **Private Storage**: Adds passphrase-based protection to drafts and history stored in the current browser.
 * **Clear Local Data**: Available under **Storage Security** in the File menu. This removes all protected drafts and history stored in the browser.
 
-> **Important:** Auto encrypted and Private Storage protect browser-based drafts and history. They do not replace saving your document as a file. To keep a `.md` copy, choose **File > Share (⌘S)** and then **Save to Files**. **On iPad, if you move to another app or the Home screen while editing, the browser may release memory, which can cause the Auto encrypted restoration to fail.**
->
-> The AutoSave warning badge and the file's Saved / Unsaved state are separate. The file can be saved through the normal share flow even while the warning remains. An exit confirmation may be eligible only when AutoSave is failing and file-unsaved changes remain, but iPadOS, the browser, and the way you exit determine whether it appears. It does not replace manual saving.
+> **Important:** Auto encrypted and Private Storage protect drafts and history stored in the browser. To keep a Markdown file, follow [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file). On iPad, switching to another app or the Home Screen while editing can cause the browser to release memory and prevent Auto encrypted from restoring the draft. For AutoSave warnings, see [6-3. Checking Save Status](#6-3-checking-save-status).
 
 ### 6-5. Private Storage vs. Private App Export
 
@@ -770,24 +770,24 @@ Select **View > Zen Mode** to hide menus, toolbars, and panels, creating a distr
 
 ## 10. Recording the Editing Process with Deep Edit Mode
 
-Deep Edit mode is a feature that separately records the "process" of your editing in the browser's temporary memory, alongside the final "result" of the document. Because it allows you to review the flow of your edits—including significant additions and deletions—in chronological order, it is highly useful when performing complex revisions on reports, novels, and long manuscripts.
+Deep Edit mode is a feature that separately records the "process" of your editing alongside the final "result" of the document. Because it allows you to review the flow of your edits—including significant additions and deletions—in chronological order, it is highly useful when performing complex revisions on reports, novels, and long manuscripts.
 
-Because the Deep Edit log is kept completely separate from the main text, it does not affect your Markdown source, saved files, Auto Save, work history, or Undo/Redo history. However, the log is only saved temporarily in the browser's memory and will be erased when the page is reloaded. Please copy and save any necessary logs in advance.
+Because the Deep Edit log is kept completely separate from the main text, it does not affect your Markdown source, saved files, Auto Save, work history, or Undo/Redo history. However, the log is only saved temporarily in the browser's memory and will be erased when the page is reloaded. Copy any logs you need before reloading. See [10-3. Checking and Utilizing Logs](#10-3-checking-and-utilizing-logs) for instructions.
 
 ### 10-1. Start and Stop
 
 * **Start:** Press the **DEEP** button on the title bar or select **View > Deep Edit Mode**. A Deep Edit session will start, and the **DEEP** button will light up. If an existing Deep Edit log remains in memory, you will be prompted to confirm whether to clear it and start a new session.
-* **Stop:** Press the **DEEP** button again or select **View > Deep Edit Mode** once more to turn it off. Recording of new events will stop, but the existing log will be retained temporarily until the page is reloaded.
+* **Stop:** Press the **DEEP** button again or select **View > Deep Edit Mode** once more to turn it off. Recording of new events will stop, but you can still view the current log.
 
 **Version 1.6.4 and later:** When you turn Deep Edit mode ON, its ON/OFF setting is saved in the browser's local storage. If you close the page while the mode is ON, the next time you open the same MD//WORKS, a new Deep Edit session starts automatically without a confirmation dialog. Turning the mode OFF with the **DEEP** button or **View > Deep Edit Mode** also saves the setting, so it remains OFF the next time MD//WORKS starts.
 
-Only the mode setting is persisted; previous Deep Edit logs are not restored. After a page reload, recording begins in a new, empty session. Copy any logs you need before reloading the page.
+See [10. Recording the Editing Process with Deep Edit Mode](#10-recording-the-editing-process-with-deep-edit-mode) for how long logs are kept and [10-3. Checking and Utilizing Logs](#10-3-checking-and-utilizing-logs) for how to copy them.
 
 ### 10-2. How Editing and Recording Works
 
-Edit your document as usual. Deep Edit mode does not directly alter your text; rather, it silently records your editing process in the background. Continuous typing—including spaces, punctuation, and standard backspacing—is grouped into one normal editing event after approximately five seconds to keep the log readable. Uncommitted text during IME composition is not recorded. For normal typing events, MD//WORKS records the final changes based on the difference between the document state at the beginning and end of the typing batch.
+Edit your document as usual. Continuous typing—including spaces, punctuation, and standard backspacing—is grouped into one normal editing event after approximately five seconds to keep the log readable. Uncommitted text during IME composition is not recorded. For normal typing events, MD//WORKS records the final changes based on the difference between the document state at the beginning and end of the typing batch.
 
-If a selected text range of 100 characters or more is replaced through normal text input, it will be recorded intelligently as two separate events: a large deletion followed by an input event.
+If a selected text range of 100 characters or more is replaced through normal text input, it is recorded as two events: a large deletion followed by an input event.
 
 ### 10-3. Checking and Utilizing Logs
 
@@ -815,7 +815,7 @@ For instructions on how to set up AI writing assistance, please refer to "12. AI
 
 Use the **Clear Log** button to delete the current log. If you clear the log while Deep Edit mode is still ON, the mode will continue, and recording will seamlessly resume in a new empty session.
 
-*Note: Clearing the log does not affect the main manuscript text, saved files, Auto Save, work history, or Undo/Redo history.*
+Clearing the log leaves the document text intact. See [10. Recording the Editing Process with Deep Edit Mode](#10-recording-the-editing-process-with-deep-edit-mode) for details.
 
 ### 10-6. Limitations
 
@@ -823,19 +823,18 @@ Use the **Clear Log** button to delete the current log. If you clear the log whi
 * It does not display color-coded inline diffs (like Track Changes in Microsoft Word).
 * There is no feature to individually "Accept" or "Reject" recorded changes.
 * It is not intended as a substitute for a complete audit trail or a dedicated version control system (like Git).
-* Logs are strictly retained in the browser's temporary memory and will be permanently cleared when the page is reloaded.
 * Log recording is capped at a maximum of 500 events per session. Once this limit is reached, you will be notified and no further events will be logged, though you can continue editing your document without interruption.
 
 ### 10-7. Main Recorded Events
 
-* **Editing:** Normal edits (grouped into approximately five-second batches), large deletions (100+ characters), overwriting a selection of 100+ characters through normal text input (recorded separately as deletion and input), and pasting. Line breaks are displayed clearly in normal editing events, and the Previous line context is recorded from the final edit location.
+* **Editing:** Normal edits, large deletions (100+ characters), overwriting a selection, and pasting. See [10-2. How Editing and Recording Works](#10-2-how-editing-and-recording-works) for how typing and overwrites are recorded. Line breaks are displayed clearly in normal editing events, and the Previous line context is recorded from the final edit location.
 * **Operations:** Replace all, Format Markdown, Update TOC, Add image, and Rename document.
 * **File:** Save, Save as, Download, Open file (Markdown / Word / Normal Viewer HTML), Open Word file, and Restore from work history.
 * **Other:** Undo / Redo executions.
 
 ### 10-8. Excluded / Unrecorded Events
 
-* Character-by-character input (keystrokes are grouped into batches after a short delay to prevent log clutter).
+* Individual keystrokes and uncommitted IME text (see [10-2. How Editing and Recording Works](#10-2-how-editing-and-recording-works)).
 * The actual Base64 image/file data (omitted as `[embedded data omitted]` or `[embedded image data omitted]` to save memory).
 
 ### 10-9. Behavior When Switching Documents
@@ -936,7 +935,14 @@ For advanced prompt examples for technical reports, quality assurance documents,
 
 When you use a browser-based AI assistant, the entire visible document or the selected area may be processed by the AI service. If you are working with confidential information or internal company documents, always check what information is being shared and how your browser manages AI access.
 
-If you configure a custom or OpenAI-compatible cloud API through a browser AI feature, never write API keys in MD//WORKS documents, shared Markdown files, screenshots, or prompt examples. Also remember that prompts and selected text may be sent to the external provider, and usage fees or rate limits may apply.
+**When using an external cloud API**
+
+If you configure a cloud API in a browser AI feature or extension, that tool sends prompts, selected text, and other request data to the API provider's servers. Review the provider's terms and privacy policy and follow your organization's AI policy before sending confidential, regulated, or personal information.
+
+- **API keys:** Enter the key only in the browser feature or extension settings. Keep it out of MD//WORKS documents, shared Markdown files, screenshots, sample documents, and prompt examples. If a key is exposed, revoke or rotate it promptly in the provider dashboard.
+- **Fees and limits:** Billing, free credits, rate limits, model availability, and regional restrictions vary by provider. Check the terms before use and set budget alerts or usage caps for paid APIs where available.
+
+**Local or private endpoints**
 
 If your organization or your own PC/Mac provides a local or private AI endpoint, you may be able to access it through compatible browser AI tools such as Brave Leo. iPad itself is usually not the place where a local LLM server is installed, so check your network, browser, and organization settings before sending confidential documents.
 
@@ -972,11 +978,11 @@ This section covers common issues and how to resolve them.
 3. Choose **Share > Add to Home Screen**.
 4. Confirm that the new icon appears.
 
-If the AutoSave warning appears, save explicitly to the Files app through the normal save/share flow. An exit confirmation is not guaranteed for every iPadOS/browser exit method.
-
 ### 13-1. The title bar shows “Unsaved”
 
-This means the document has been modified since the last save. Save the document before ending your session.
+This means the document has been modified since the last save. Before ending your session, choose **File > Share (⌘S)** and then **Save to Files**.
+
+Follow the same steps if you see **⚠ AutoSave unavailable**. For details on the warning and exit confirmation, see [6-3. Checking Save Status](#6-3-checking-save-status).
 
 ### 13-2. I saved the document, but I cannot find the file
 

@@ -52,7 +52,7 @@ MD//WORKS can be used in four distinct ways.
 
 #### 1-1-2. Uninstalling Chrome PWA
 
-A regular web page needs no uninstall. Uninstall a PWA from its app window or the browser's app management interface. For the local HTML edition, delete the HTML file and any shortcut you created. See [Appendix 4](#appendix-4-chrome-uninstall).
+See [Appendix 4](#appendix-4-chrome-uninstall) for Chrome and [Appendix 5](#appendix-5-other-browsers) for other browsers.
 
 ### 1-2. Supported Environments
 
@@ -479,7 +479,9 @@ The title bar shows the current save status.
 If you edit the document after saving, the status changes to **Unsaved**.  
 Always check this status before closing the app or ending your work session.
 
-AutoSave health is separate from **Saved / Unsaved**. If AutoSave fails, the status bar continuously shows **⚠ AutoSave unavailable**, and a toast also reports the failure. Save explicitly with **Ctrl+S / Save**. The badge returns to its normal display after AutoSave succeeds again.
+If AutoSave fails, the status bar shows **⚠ AutoSave unavailable** and a toast reports the failure. Save the document explicitly with **File > Save (Ctrl+S / ⌘S)**. The file status (**Saved / Unsaved**) is separate from the warning. The warning can remain after a file save and clears when AutoSave succeeds again.
+
+The browser can ask you to confirm before exiting only while AutoSave is failing and changes remain unsaved to a file. A successful **Save** or **Save As** clears that condition even if the warning is still visible. The browser controls the wording, and the confirmation may vary or be absent depending on the browser, operating system, and how you exit. Save a file before leaving the app.
 
 ### 6-4. Understanding Local Draft Protection
 
@@ -490,9 +492,7 @@ For stronger protection or to remove stored data, use the following features:
 * **Private Storage**: Adds passphrase-based protection to drafts and history stored in the current browser.
 * **Clear Local Data**: Available under **Storage Security** in the File menu. This removes all protected drafts and history stored in the browser.
 
-> **Important:** Auto encrypted and Private Storage protect browser-based drafts and history. They do not replace saving your document as a file. To keep your work permanently, save it as a `.md` file with **File > Save (Ctrl+S / ⌘S)**.
->
-> The AutoSave warning badge and file save status are independent. A document can be saved by Ctrl+S while **AutoSave unavailable** remains visible until a later AutoSave succeeds. The browser confirmation on exit is enabled only while AutoSave is failing **and** changes remain unsaved to a file. Successful Ctrl+S or Save As clears the unsaved state and removes that guard even if the badge remains. The browser controls the confirmation text, and some browsers, operating systems, or exit methods may not show it. This guard does not replace AutoSave or manual saving.
+> **Important:** Auto encrypted and Private Storage protect drafts and history stored in the browser. To keep a Markdown file, follow [6-1. Saving as a Markdown File](#6-1-saving-as-a-markdown-file). For AutoSave warnings, see [6-3. Checking Save Status](#6-3-checking-save-status).
 
 ### 6-5. Private Storage vs. Private App Export
 
@@ -806,24 +806,24 @@ To exit, click the **✕** button in the upper-right corner of the screen.
 
 ## 10. Recording the Editing Process with Deep Edit Mode
 
-Deep Edit mode is a feature that separately records the "process" of your editing in the browser's temporary memory, alongside the final "result" of the document. Because it allows you to review the flow of your edits—including significant additions and deletions—in chronological order, it is highly useful when performing complex revisions on reports, novels, and long manuscripts.
+Deep Edit mode is a feature that separately records the "process" of your editing alongside the final "result" of the document. Because it allows you to review the flow of your edits—including significant additions and deletions—in chronological order, it is highly useful when performing complex revisions on reports, novels, and long manuscripts.
 
-Because the Deep Edit log is kept completely separate from the main text, it does not affect your Markdown source, saved files, Auto Save, work history, or Undo/Redo history. However, the log is only saved temporarily in the browser's memory and will be erased when the page is reloaded. Please copy and save any necessary logs in advance.
+Because the Deep Edit log is kept completely separate from the main text, it does not affect your Markdown source, saved files, Auto Save, work history, or Undo/Redo history. However, the log is only saved temporarily in the browser's memory and will be erased when the page is reloaded. Copy any logs you need before reloading. See [10-3. Checking and Utilizing Logs](#10-3-checking-and-utilizing-logs) for instructions.
 
 ### 10-1. Start and Stop
 
 * **Start:** Press the **DEEP** button on the title bar or select **View > Deep Edit Mode**. A Deep Edit session will start, and the **DEEP** button will light up. If an existing Deep Edit log remains in memory, you will be prompted to confirm whether to clear it and start a new session.
-* **Stop:** Press the **DEEP** button again or select **View > Deep Edit Mode** once more to turn it off. Recording of new events will stop, but the existing log will be retained temporarily until the page is reloaded.
+* **Stop:** Press the **DEEP** button again or select **View > Deep Edit Mode** once more to turn it off. Recording of new events will stop, but you can still view the current log.
 
 **Version 1.6.4 and later:** When you turn Deep Edit mode ON, its ON/OFF setting is saved in the browser's local storage. If you close the page while the mode is ON, the next time you open the same MD//WORKS, a new Deep Edit session starts automatically without a confirmation dialog. Turning the mode OFF with the **DEEP** button or **View > Deep Edit Mode** also saves the setting, so it remains OFF the next time MD//WORKS starts.
 
-Only the mode setting is persisted; previous Deep Edit logs are not restored. After a page reload, recording begins in a new, empty session. Copy any logs you need before reloading the page.
+See [10. Recording the Editing Process with Deep Edit Mode](#10-recording-the-editing-process-with-deep-edit-mode) for how long logs are kept and [10-3. Checking and Utilizing Logs](#10-3-checking-and-utilizing-logs) for how to copy them.
 
 ### 10-2. How Editing and Recording Works
 
-Edit your document as usual. Deep Edit mode does not directly alter your text; rather, it silently records your editing process in the background. Continuous typing—including spaces, punctuation, and standard backspacing—is grouped into one normal editing event after approximately five seconds to keep the log readable. Uncommitted text during IME composition is not recorded. For normal typing events, MD//WORKS records the final changes based on the difference between the document state at the beginning and end of the typing batch.
+Edit your document as usual. Continuous typing—including spaces, punctuation, and standard backspacing—is grouped into one normal editing event after approximately five seconds to keep the log readable. Uncommitted text during IME composition is not recorded. For normal typing events, MD//WORKS records the final changes based on the difference between the document state at the beginning and end of the typing batch.
 
-If a selected text range of 100 characters or more is replaced through normal text input, it will be recorded intelligently as two separate events: a large deletion followed by an input event.
+If a selected text range of 100 characters or more is replaced through normal text input, it is recorded as two events: a large deletion followed by an input event.
 
 ### 10-3. Checking and Utilizing Logs
 
@@ -851,7 +851,7 @@ For instructions on how to set up AI writing assistance, please refer to "12. AI
 
 Use the **Clear Log** button to delete the current log. If you clear the log while Deep Edit mode is still ON, the mode will continue, and recording will seamlessly resume in a new empty session.
 
-*Note: Clearing the log does not affect the main manuscript text, saved files, Auto Save, work history, or Undo/Redo history.*
+Clearing the log leaves the document text intact. See [10. Recording the Editing Process with Deep Edit Mode](#10-recording-the-editing-process-with-deep-edit-mode) for details.
 
 ### 10-6. Limitations
 
@@ -859,19 +859,18 @@ Use the **Clear Log** button to delete the current log. If you clear the log whi
 * It does not display color-coded inline diffs (like Track Changes in Microsoft Word).
 * There is no feature to individually "Accept" or "Reject" recorded changes.
 * It is not intended as a substitute for a complete audit trail or a dedicated version control system (like Git).
-* Logs are strictly retained in the browser's temporary memory and will be permanently cleared when the page is reloaded.
 * Log recording is capped at a maximum of 500 events per session. Once this limit is reached, you will be notified and no further events will be logged, though you can continue editing your document without interruption.
 
 ### 10-7. Main Recorded Events
 
-* **Editing:** Normal edits (grouped into approximately five-second batches), large deletions (100+ characters), overwriting a selection of 100+ characters through normal text input (recorded separately as deletion and input), and pasting. Line breaks are displayed clearly in normal editing events, and the Previous line context is recorded from the final edit location.
+* **Editing:** Normal edits, large deletions (100+ characters), overwriting a selection, and pasting. See [10-2. How Editing and Recording Works](#10-2-how-editing-and-recording-works) for how typing and overwrites are recorded. Line breaks are displayed clearly in normal editing events, and the Previous line context is recorded from the final edit location.
 * **Operations:** Replace all, Format Markdown, Update TOC, Add image, and Rename document.
 * **File:** Save, Save as, Download, Open file (Markdown / Word / Normal Viewer HTML), Open Word file, and Restore from work history.
 * **Other:** Undo / Redo executions.
 
 ### 10-8. Excluded / Unrecorded Events
 
-* Character-by-character input (keystrokes are grouped into batches after a short delay to prevent log clutter).
+* Individual keystrokes and uncommitted IME text (see [10-2. How Editing and Recording Works](#10-2-how-editing-and-recording-works)).
 * The actual Base64 image/file data (omitted as `[embedded data omitted]` or `[embedded image data omitted]` to save memory).
 
 ### 10-9. Behavior When Switching Documents
@@ -977,7 +976,7 @@ MD//WORKS can be used with several browser-based AI assistants. This section exp
 
 #### 12-1-3. Local LLM
 
-It is also possible to build a "completely local LLM environment" without sending any data to the internet. For local setup instructions, please refer to [Appendix 1 and 2](#appendix-1-2-local-llm) in this document. If you want to use an OpenAI-compatible external cloud API from a browser assistant instead of a local model, see [Appendix 1-4](#appendix-1-4-how-to-use-openai-compatible-cloud-apis-eg-muse-spark-11-with-brave-leo-or-page-assist).
+It is also possible to build a "completely local LLM environment" without sending any data to the internet. For local setup instructions, please refer to [Appendix 1 and 2](#appendix-1-2-local-llm) in this document. If you want to use an OpenAI-compatible external cloud API from a browser assistant instead of a local model, see [Appendix 1-4](#appendix-1-4-how-to-use-openai-compatible-cloud-apis-eg-muse-spark-11-with-brave-leo-or-page-assist). Before using a cloud API, read [12-3. Important Notes When Using Browser AI](#12-3-important-notes-when-using-browser-ai).
 
 ### 12-2. Example Use Cases
 
@@ -1014,6 +1013,13 @@ When you use a browser-based AI assistant, the entire visible document or the se
 For documents that should not be shared with AI services, consider using a browser or environment where AI access can be disabled or strictly controlled.
 
 If you do not want Gemini in Chrome to access the content of your MD//WORKS tab, avoid sharing that tab with Gemini, or use a browser such as Firefox where AI access can be blocked or more tightly controlled.
+
+**When using an external cloud API**
+
+If you configure a cloud API in a browser AI feature or extension, that tool sends prompts, selected text, and other request data to the API provider's servers. Review the provider's terms and privacy policy and follow your organization's AI policy before sending confidential, regulated, or personal information.
+
+- **API keys:** MD//WORKS does not store the key or use it to call the API. Enter it only in the browser feature or extension settings. Keep it out of MD//WORKS documents, shared Markdown files, screenshots, sample documents, and prompt examples. If a key is exposed, revoke or rotate it promptly in the provider dashboard.
+- **Fees and limits:** Billing, free credits, rate limits, model availability, and regional restrictions vary by provider. Check the terms before use and set budget alerts or usage caps for paid APIs where available.
 
 ### 12-4. Differences Between Browser AI Assistants
 
@@ -1054,7 +1060,7 @@ This section covers common issues and how to resolve them.
 * **The PWA install command is missing:** Open the HTTPS public site in Chrome or another supported browser. A local `file://` HTML file has a different installation path, and its **Open as window** shortcut is not an OS File Handler PWA. Names and availability vary by version and management policy.
 * **Double-clicking `.md` does not open MD//WORKS, or uses another Chrome profile:** Check Windows file associations and confirm that the associated profile is the one where the PWA was installed. Use **Open with** to select the intended MD//WORKS. PWA installations and Storage may be separated by profile.
 * **A non-UTF-8 file will not open:** Supported Windows PWA / File System Access paths reject potentially non-UTF-8 files, including some Shift-JIS files, for safety. The original is unchanged. Convert it to UTF-8 first. Complete BOM and newline preservation is not guaranteed.
-* **“⚠ AutoSave unavailable” appears:** Browser AutoSave has failed. Save explicitly with Ctrl+S / Save. The badge returns to normal after a later AutoSave succeeds. A browser exit confirmation is eligible only while AutoSave is failing and unsaved changes remain; successful Ctrl+S removes that condition. The confirmation may not appear for every browser, OS, or exit method.
+* **“⚠ AutoSave unavailable” appears:** Browser AutoSave has failed. Save the document explicitly with **File > Save (Ctrl+S / ⌘S)**. For details on the warning and exit confirmation, see [6-3. Checking Save Status](#6-3-checking-save-status).
 
 ### 13-1. The title bar shows “Unsaved”
 
@@ -1396,8 +1402,6 @@ Configure the settings in the Brave browser to call the local model prepared in 
 
 This section explains the advanced steps for using external cloud APIs provided by Meta and other providers directly from your browser, as an alternative to local environments such as Ollama. This uses the same basic idea as the connection URL changes described in Appendices 1-1 and 1-3, but the request is sent to an external provider instead of to `localhost`.
 
-> **Important:** MD//WORKS itself does not store or call these API keys. The API key is entered only in the browser feature or extension that you choose to use. Before entering sensitive documents into an AI sidebar, review the provider's terms, privacy policy, regional availability, pricing, and any organizational rules that apply to your work.
-
 #### 1. General Preparation: Obtaining API Information
 
 First, obtain the necessary connection information from the API provider's website. The Meta Model API is used as an example here.
@@ -1411,6 +1415,8 @@ First, obtain the necessary connection information from the API provider's websi
 #### 2. Configuration by Browser
 
 Follow the configuration that matches your environment.
+
+Enter the API key in the tool's settings and keep it out of Markdown and shared materials. See [12-3. Important Notes When Using Browser AI](#12-3-important-notes-when-using-browser-ai) for details.
 
 ##### [A] Brave: Registering the Model in the Built-in Leo Feature
 
@@ -1439,9 +1445,6 @@ Complete the basic Page Assist setup in Appendix 1-1 first.
 
 #### Important Notes Before Use
 
-* **Security management:** Never share your API key. Do not write it directly into MD//WORKS, shared Markdown files, screenshots, sample documents, or prompt examples. If a key is exposed, revoke or rotate it immediately from the provider dashboard.
-* **Data transmission:** Unlike local LLMs that run entirely on your PC or internal server, cloud APIs send your prompts, selected text, and other request data to external servers. Do not send confidential, regulated, or personal information unless your organization and the provider's terms explicitly allow it.
-* **Usage fees and rate limits:** Billing, free credits, rate limits, model availability, and regional restrictions depend on each API provider. Set budget alerts or usage caps where available before using a paid API.
 * **Endpoint format:** Brave Leo generally expects a full chat-completions endpoint such as `/chat/completions`, while some extensions ask for only the base URL and add the endpoint internally. If a request fails, check whether `/chat/completions` has been duplicated or omitted.
 * **Compatibility:** OpenAI-compatible APIs are not always perfectly identical. Some models may not support every parameter, tool-call feature, attachment type, or context length expected by the browser tool.
 
