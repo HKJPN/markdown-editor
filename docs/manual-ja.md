@@ -1,3 +1,5 @@
+本書は取扱説明書です。まず基本操作だけ知りたい方は [Quick Start](https://github.com/HKJPN/markdown-editor/blob/main/docs/quick-start-ja.md)からご覧ください。
+
 # MD//WORKS Editor 取扱説明書
 
 MD//WORKS Editor はブラウザで動作するMarkdownエディタです。通常のWebページ、インストールできるPWA、Windows Storeからインストールできるアプリ、ローカルで開く単体HTML版の4つの形態で利用できます。単体HTML版は、従来どおり1つのHTMLファイルで動作します。
