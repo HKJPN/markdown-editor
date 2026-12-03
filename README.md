@@ -40,22 +40,22 @@ You are also free to host MD//WORKS on your own website under the MIT License. H
 
 ---
 
-## What's New in v1.6.8
+## 🎉 What's new in v1.6.9
 
-### **⌨️ Write. Preview. Stay in Flow. (`Ctrl+Shift+V`)**  
-From your first draft to the final read-through, keep your hands on the keyboard and your attention on your words. Press `Ctrl+Shift+V` (`Cmd+Shift+V` on macOS) to cycle through **Editor Only → Split Preview → Focused Preview**. Find the right view for every stage of writing, one shortcut at a time.
+### Turn AI chats into lasting documents
 
-### **✨ See Your Line Endings. Keep Them Intact.**  
-Small details matter when your text moves between apps and operating systems. **Show Invisibles** now distinguishes **LF (↓)** from **CRLF (↵)**, and saving preserves the document’s line-ending format. Check what’s there before sharing a file or copying your next draft.
+Great answers, comparisons, and ideas shouldn't get buried in chat history. Paste the new export prompt into any AI conversation to transform key points, figures, tables, and sources into clean, editable Markdown.
 
-> **Show Invisibles is now on by default.** Subtle markers help you spot line breaks and extra whitespace as you write. You can toggle this in the **View** menu. If you’ve already saved a preference, it will remain unchanged.
+* **Capture in one step:** Organize long threads into structured Markdown ready to keep. → [Get the export prompt](docs/manual.md#appendix-8-ai-conversation-export)
+* **Build and share in MD//WORKS:** Add your own notes, reuse sections in other projects, or export a password-protected Viewer for read-only sharing. → [See how to save and preview your document](docs/manual.md#saving-an-ai-conversation-as-a-markdown-document)
 
-### **📱 A Smoother Writing Experience on iPad**  
-Enjoy improved layout and scrolling when writing with the iPad’s on-screen keyboard, so you can spend more time on your words.
+### 🛡️ Security updates & fixes
 
-> **Home Screen app note:** The view may occasionally remain shifted after dismissing the keyboard. If this happens, close and reopen MD//WORKS, or use it directly in Safari.
+* **Security:** Includes a security update.
+* **File switching:** Fixed stale previews when switching between files.
+* **Mermaid diagrams:** Fixed an issue where diagrams reverted to source text during resizing.
 
-
+→ [See the changelog](CHANGELOG.md)
 
 ---
 
