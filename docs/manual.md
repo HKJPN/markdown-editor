@@ -388,7 +388,7 @@ graph TD
 ```
 ````
 
-The code is rendered as a diagram in Preview. The rendered diagram is also embedded when using **Print / Save as PDF** and when generating a **Viewer**, **Restricted Viewer**, or **Private Viewer**.If a Mermaid diagram does not display properly, please see "13-19. Mermaid diagrams are not rendered" under "13. Troubleshooting."
+The code is rendered as a diagram in Preview. The rendered diagram is also embedded when using **Print / Save as PDF** and when generating a **Viewer**, **Restricted Viewer**, or **Private Viewer**. If a Mermaid diagram does not display properly, please see [13-19. Mermaid diagrams are not rendered](#13-19-mermaid-diagrams-are-not-rendered).
 
 > **Compatibility:** Mermaid syntax is neither standard Markdown nor GFM. It is an extension provided by MD//WORKS, so other Markdown applications may display the fenced block as source code instead of a diagram.
 
@@ -1009,6 +1009,12 @@ In addition to everyday text proofreading, summarization, terminology consistenc
 
 We have verified that MD//WORKS is capable of assisting with the rewriting of large documents (ranging from tens of thousands to a hundred thousand characters) when used in conjunction with top-tier AI models (frontier models). When targeting long documents, it is convenient to request a list of all rewrite suggestions in a single response. Please refer to Appendix 6 for a compilation of useful prompt examples.
 
+#### Saving an AI Conversation as a Markdown Document
+
+When you reach a stopping point in a discussion or research session, paste the prompt from [Appendix 8](#appendix-8-ai-conversation-export) into the chat you want to save. It asks the AI to organize the key points and corrections by topic and include relevant figures, tables, and sources in a Markdown document.
+
+Open the `.md` file in MD//WORKS and check it in Preview. If you receive a ZIP with images, extract it first and keep the `.md` file and images in the same folder. When you open a local `.md` file in the web version, the images in that folder do not load automatically. See [3-4. Local Files and Relative Links](#3-4-local-files-and-relative-links) for ways to display them. If the AI cannot attach files, paste the Markdown it returns into a new document.
+
 ### 12-3. Important Notes When Using Browser AI
 
 When you use a browser-based AI assistant, the entire visible document or the selected area may be processed by the AI service. If you are working with confidential information, personal data, or internal company documents, always check what information is being shared and how your browser or organization manages AI access.
@@ -1236,33 +1242,16 @@ For important long-term records, keep the following files and information togeth
 Do not store the password in plain text in the same location as the encrypted file.
 
 
-### 13-19. Mermaid diagrams are not rendered (syntax and formatting)
+<div>
+<a id="13-19-mermaid-diagrams-are-not-rendered-syntax-and-formatting"></a>
+<a id="13-20-mermaid-diagrams-are-not-rendered-technical-issues"></a>
+</div>
 
-A chart displayed in an AI chat may be specific to that chat interface. If you copy the response into MD//WORKS and the chart is missing, ask the AI to include the diagram as a `mermaid` code block in the Markdown document.
+### 13-19. Mermaid diagrams are not rendered
 
-If Preview shows the diagram as plain code, check the opening and closing lines in the editor. The opening line should contain three backticks followed immediately by `mermaid`. The closing line should contain only three backticks. If an extra code block surrounds the entire document, remove its opening and closing lines, keeping the diagram's own code block intact.
-
-If Preview reports a Mermaid syntax error, copy the error message and the diagram source into the AI chat and ask it to correct that diagram.
-
-When asking an AI to create a document with diagrams, you can add this prompt to your request:
-
-```text
-Prepare the document for MD//WORKS Preview.
-
-1. Include each diagram in its own Mermaid code block in the Markdown document. Open the block with three backticks immediately followed by mermaid. Close it with three backticks on a separate line. Put only the Mermaid source inside the block.
-
-2. For flowcharts, start with flowchart TD (top to bottom) or flowchart LR (left to right). Give each node a short ID such as A, B, or N1. Put the visible label in straight double quotes, as in A["Order received (web)"].
-
-3. Keep each flowchart label on one line and avoid HTML tags such as <br/>. Write one arrow per line. For example, to connect A to both B and C, write A --> B on one line and A --> C on the next.
-
-4. For line and bar charts, use xychart-beta. Write each series as line [12, 18, 15] or bar [12, 18, 15]. If the x-axis lists categories, provide one value per category in each series, in the same order.
-
-5. Provide the finished document as a .md file. If you cannot attach a file, return the Markdown source so I can copy it into MD//WORKS. Keep each diagram's Mermaid code block intact. Do not wrap the entire document in an outer code block.
-```
-
-If a previously working diagram stops rendering, or Preview warns that the document has too many diagrams or that a diagram is too large, see section 13-20.
-
-### 13-20. Mermaid diagrams are not rendered (technical issues)
+* **A diagram is missing after copying from an AI chat.** Ask the AI to include each diagram in its own `mermaid` code block in the Markdown document. To save the whole conversation, see [12-2. Example Use Cases](#12-2-example-use-cases).
+* **Preview shows the Mermaid source.** Compare the opening and closing lines of the code block with the example in [4-8. Inserting Mermaid diagrams](#4-8-inserting-mermaid-diagrams). If a code block surrounds the entire document, remove its opening and closing lines and keep the diagram's own block. If the fences are correct and Preview still shows the source, check your internet connection.
+* **Preview reports a syntax error.** Give the AI the error message and the source of the affected diagram and ask it to correct that diagram.
 
 The Mermaid renderer is loaded from an external CDN when a Mermaid diagram is displayed for the first time. An internet connection is therefore required for the initial rendering of a diagram.
 
@@ -1675,6 +1664,219 @@ After conversion, check the following elements carefully:
 When images are referenced using relative paths, keep the Markdown file and its image folders in the same relative locations during conversion.
 
 For documents containing confidential information, avoid uploading files to unknown online conversion services. Use MD//WORKS or a locally installed copy of Pandoc instead.
+
+---
+
+<a id="appendix-8-ai-conversation-export"></a>
+
+## Appendix 8. Saving an AI Conversation as a Markdown Document
+
+Copy the prompt below into the chat you want to save. It uses PNG images or tables for quantitative charts so the document is easier to reuse in other Markdown editors.
+
+````text
+# Export the Conversation as an MD//WORKS-Compatible Markdown Document
+
+Organize the conversation so far into one Markdown document, accompanied by any required local image files.
+
+Create a document that can be moved, edited, and reused independently of the original chat. Use a format that opens in MD//WORKS and keeps the text readable in other Markdown editors. Rendering Mermaid diagrams requires editor support.
+
+Follow the requirements below.
+
+## 0. Non-Negotiable Compatibility Rules
+
+- Use CommonMark for the main text, GitHub Flavored Markdown (GFM) for tables, and the Mermaid formats specified below for diagrams. Do not use raw HTML tags such as `<img>`, `<br/>`, `<div>`, or `<span>`.
+- Use **`flowchart TD`, `flowchart LR`, or `sequenceDiagram`** for Mermaid diagrams in this export.
+- Prefer high-resolution PNGs with opaque white backgrounds for quantitative charts. If you cannot deliver an image, put the available values and units in a GFM table. If the underlying values are unavailable, describe what can be verified. Follow section 7 for details.
+- Make all text in PNG and JPEG images legible.
+- Use only lowercase ASCII letters, digits, underscores, and hyphens (`a-z`, `0-9`, `_`, `-`) in the part of each generated filename before its extension. Reference images with a relative path that includes `./` and the extension, as in `./fig_01.png`.
+
+## 1. Document Structure and Content
+
+- Reorganize the conversation into a coherent document with appropriate sections and subsections, rather than simply concatenating messages in chronological order.
+- Provide a descriptive title that reflects the subject matter.
+- Preserve important information, numerical data, comparison tables, figures, explanations, discussions, and references.
+- Consolidate redundant information without losing meaningful details.
+- Clearly distinguish established facts, research findings, hypotheses, estimates, interpretations, and speculative discussions.
+- If information was corrected during the conversation, use the corrected version.
+- Preserve the primary language of the conversation unless another output language is explicitly requested.
+- Make the document understandable to readers who do not have access to the original conversation.
+
+## 2. Markdown Format and Compatibility
+
+- Use CommonMark for the main text, with GFM tables and the specified Mermaid formats where needed.
+- If you create a `.md` file, save it as UTF-8 without a BOM and with LF line endings.
+- Use conventional Markdown syntax for headings, lists, tables, links, images, and code blocks.
+- Avoid proprietary markup, raw HTML tags, AI-specific citation markers, interactive widgets, custom UI components, and platform-dependent rendering features.
+- Convert AI-specific visualizations into whitelisted Mermaid diagrams, Markdown tables, or standalone image files.
+- Convert references and citations into conventional Markdown links using DOI links or stable source URLs whenever possible.
+- Do not fabricate references, DOIs, URLs, or bibliographic information.
+- Clearly identify information or sources that could not be verified.
+
+## 3. Choosing the Appropriate Figure Format
+
+Follow this priority and fallback order when deciding how to represent visual information:
+
+1. **Conceptual and structural diagrams -> Whitelisted Mermaid (`flowchart TD`, `flowchart LR`, `sequenceDiagram`):**
+   - Flowcharts and decision trees
+   - Conceptual diagrams and causal models
+   - Process diagrams and workflows
+   - Metabolic or signaling pathways
+   - Simplified phylogenetic trees
+   - Chronological diagrams and timelines (modeled as `flowchart LR` or `flowchart TD`)
+   - Interaction sequences (`sequenceDiagram`)
+2. **Quantitative charts -> Opaque white-background PNG, table, or text:**
+   - Bar charts, line charts, scatter plots, histograms
+   - Error bars, confidence intervals, logarithmic scales, dose-response curves, survival curves, and multi-series scientific plots
+   - Follow section 7 when generating a chart or choosing a fallback.
+3. **Rich or detailed visuals -> Standalone PNG or JPEG:**
+   - Photographs (prefer JPEG)
+   - Chemical structures and molecular structures (prefer PNG)
+   - Microscopy images
+   - Detailed scientific illustrations and complex graphical abstracts
+
+Preserve editability through Mermaid whenever practical. However, scientific accuracy, data integrity, and cross-editor readability always take priority over the use of Mermaid. Do not force a figure into Mermaid if doing so would distort its meaning, omit important information, or risk rendering errors.
+
+If an original figure is unavailable, create a schematic reconstruction only when sufficient information is available, and clearly label it as a reconstructed or illustrative figure rather than the original.
+
+## 4. External Image Files
+
+All external image files must be placed in the same directory as the Markdown file.
+
+Embed images using standard Markdown syntax and relative paths only, for example:
+
+`![Figure 1. Description of the figure](./fig_01.png)`
+
+Follow these requirements strictly:
+
+- **Filenames:** Use lowercase ASCII letters, numbers, underscores, and hyphens only (`a-z`, `0-9`, `_`, `-`), apart from the file extension (e.g., `fig_01_pathway.png`, `fig_02_comparison.jpg`). Avoid uppercase letters, spaces, non-ASCII characters, and special characters to prevent cross-OS case-sensitivity and path issues.
+- **Embedding syntax:** Always use standard Markdown image syntax (`![Alt text](./filename.png)`). Never use HTML `<img>` tags. Keep alt text concise on a single line without square brackets `[]`.
+- **Paths and portability:** Use relative paths (`./filename.png`) rather than absolute paths. Never embed temporary sandbox paths, AI-platform-specific URLs, blob URLs, or Base64-encoded image data.
+- **File existence.** Check that every image referenced in the document is included in the files you deliver.
+- **Dark-mode compatibility:** Always render PNG charts, diagrams, and structural graphics with an **opaque white background** (e.g., `facecolor="white"`) and adequate outer padding. Never use transparent backgrounds for images containing dark text, axes, or lines.
+- **Resolution and legibility:** Target 150–300 DPI (or 1200–2000 px width) for charts and diagrams, using clearly legible font sizes (at least 10 pt equivalent) without overlapping labels.
+- **Prevent text corruption in images:**
+  - For code-generated charts (e.g., Matplotlib, R, Graphviz), verify that fonts supporting the document's language (such as CJK fonts for Japanese) are installed before rendering. If required fonts are unavailable, use concise English labels inside the image and provide exact translations in the Markdown caption immediately below.
+  - For AI-generated illustrations or conceptual visuals, avoid rendering prose or small text inside the image (keep visuals text-free or use simple single-letter markers such as A, B, C) and place all descriptions in the Markdown caption.
+- **Format selection:** Prefer PNG for diagrams, charts, chemical structures, and graphics containing text. Use JPEG where appropriate for photographs.
+- **Attribution and fidelity:** Preserve original images when available and suitable for reuse, include attribution and source information where applicable, and do not silently modify original scientific figures or data.
+
+Match the case of each filename exactly in its relative path so the links stay valid when the document and images are moved together.
+
+## 5. General Mermaid Requirements
+
+Write each Mermaid diagram as a separate fenced code block. Start it with three backticks immediately followed by `mermaid`, with the language name as the only metadata. End it with a line containing only three backticks. Put the diagram definition inside the block, and put captions, explanations, references, and notes outside it. Use `flowchart TD`, `flowchart LR`, or `sequenceDiagram`.
+
+- **Forbidden syntax:** Never use HTML tags (such as `<br/>`), escaped line breaks (`\n`), custom CSS, `classDef`/`style` directives, JavaScript, `%%{init: ...}%%` directives, YAML frontmatter inside Mermaid, or renderer-specific extensions.
+
+Apply the following rules to flowcharts.
+
+- **Safe Node IDs:** Always use short, unique, prefixed ASCII alphanumeric IDs such as `N1`, `N2`, `N3` (or `S1`, `S2`). Never use reserved words such as `end`, `subgraph`, `graph`, or `style` as node IDs.
+- **Safe Node Labels:** Always enclose node labels in double quotation marks (e.g., `N1["Receive an order"]`). Keep each label concise on a single line. Avoid raw double quotes `"`, angle brackets, or Markdown formatting inside labels.
+- **Safe Edge Labels:** Keep arrow labels (`-->|label|`) short and plain. Avoid colons `:`, pipes `|`, parentheses `()`, brackets `[]`, and quotation marks inside edge labels.
+- **Subgraphs:** Avoid `subgraph` unless strictly necessary for clarity. If used, always declare an explicit ASCII ID and a double-quoted title: `subgraph SG1 ["Group Title"]`.
+
+Prefer reliable rendering and easy editing over decorative formatting.
+
+## 6. Mermaid Flowchart and Sequence Conventions
+
+Start flowcharts with either `flowchart TD` or `flowchart LR`. Define nodes separately from their connections whenever practical, and write exactly one connection per line (avoid chained connections or shorthand multi-edge lines).
+
+Example (workflow or simplified tree):
+
+```mermaid
+flowchart TD
+    N1["Start"]
+    N2["Process 1"]
+    N3["Process 2"]
+    N1 --> N2
+    N1 --> N3
+```
+
+Example (labeled metabolic pathway or timeline):
+
+```mermaid
+flowchart LR
+    N1["Ethanol"]
+    N2["Acetaldehyde"]
+    N3["Acetate"]
+    N1 -->|ADH| N2
+    N2 -->|ALDH| N3
+```
+
+Use the same conservative flowchart syntax for conceptual diagrams, metabolic pathways, chronological sequences, and simplified phylogenetic trees. If a phylogenetic tree or timeline is schematic and not drawn to quantitative scale, explicitly state this in its caption.
+
+Start a sequence diagram with `sequenceDiagram`. Declare each participant with `participant` and a short ASCII alphanumeric ID. Use `as` to add a display name when needed. Write one message per line.
+
+```mermaid
+sequenceDiagram
+    participant U1 as Reader
+    participant A1 as AI
+    U1->>A1: Request a document
+    A1-->>U1: Return Markdown
+```
+
+## 7. Quantitative Charts and Scientific Plots
+
+Build quantitative charts from verifiable source data.
+
+- When source data is available, prefer a standalone PNG with an opaque white background and clear axis titles, units, tick marks, and legends.
+- Preserve all original numerical values and units accurately.
+- Clearly distinguish measured data, calculated values, estimates, and illustrative data.
+- Do not invent missing data points or present illustrative values as experimental results.
+- Preserve true numerical spacing on quantitative axes and avoid axis ranges that distort interpretation.
+- If you cannot create or deliver an image, show the available values and units in a GFM table. If the underlying values are unavailable, state that and describe only the trends or conditions that can be verified.
+
+## 8. Figure Captions, Tables, and Scientific Integrity
+
+- Assign sequential figure and table numbers (e.g., Figure 1, Table 1) consistently throughout the document.
+- Provide descriptive captions and explanatory notes in conventional Markdown immediately below each figure (or above/below each table).
+- Include units, data sources, relevant experimental conditions, publication status (e.g., peer-reviewed vs. preprint), and limitations where available.
+- Clearly distinguish original figures, reproduced figures, reconstructed figures, and illustrative diagrams.
+- Ensure that numerical values, units, and terminology are consistent across the main text, tables, and figures.
+- Preserve scientific meaning when converting visualizations from the original conversation.
+- Do not imply causality, statistical significance, or quantitative relationships unsupported by the underlying evidence.
+- If important information is unavailable, explicitly state the limitation rather than inventing details.
+
+## 9. File Creation and Delivery
+
+If you can deliver files, create a downloadable Markdown file with the `.md` extension (e.g., `research_report.md`).
+
+If you include external images, provide individual download links for the Markdown file and each image, along with a ZIP archive that places them all at the same level. If you cannot create a ZIP, provide the individual files you can deliver and tell the reader to save the `.md` file and images in the same folder.
+
+```text
+research_report.zip
+    research_report.md
+    fig_01.png
+    fig_02.png
+    fig_03.jpg
+```
+
+Check that each referenced image is included and its relative path matches. Displaying local images may require an additional step depending on the device or editor. If there are no external images, the `.md` file can be delivered on its own.
+
+If you cannot deliver the Markdown file, provide its full Markdown source in the response. Place `BEGIN DOCUMENT` and `END DOCUMENT` before and after the source, separated from it by blank lines. Keep these markers, the validation report, and any notes about unavailable files outside the text to be copied. Keep each Mermaid block intact and leave the document itself free of an outer code fence.
+
+Remove references to images you cannot deliver. Use an allowed Mermaid diagram or a text description for a conceptual figure where appropriate. For quantitative charts, follow section 7.
+
+## 10. Validation Before Delivery
+
+Check the following before delivery.
+
+- The main text follows CommonMark, tables use GFM, diagrams use the specified Mermaid formats, and the document contains no raw HTML.
+- Headings, tables, links, and code blocks are properly formatted.
+- Every Mermaid block uses `flowchart TD`, `flowchart LR`, or `sequenceDiagram`, with the correct opening and closing lines.
+- Flowcharts use short ASCII alphanumeric IDs, double-quoted single-line node labels, and one connection per line. Sequence diagrams declare participants and use one message per line.
+- PNG charts and diagrams have opaque white backgrounds, sufficient resolution, and legible labels.
+- Each relative image path follows the `./fig_01.png` pattern and matches a delivered image filename exactly, including letter case. The part of each generated filename before its extension follows section 0.
+- Numerical values, units, and figure and table references are consistent. The document contains no unresolved citation markers, AI-specific display components, or fabricated data or references.
+
+If you created a `.md` file, verify that the actual file uses UTF-8 without a BOM and LF line endings. If you created a ZIP, verify that every referenced image is included at the same level as the `.md` file.
+
+Use Mermaid or image validation tools if available. If a diagram fails validation, simplify it or use an appropriate white-background PNG, table, or text description. Distinguish syntax checks from actual rendering tests. Report the checks you performed and identify anything you could not verify.
+
+## 11. Final Response
+
+Alongside the document, briefly summarize its structure, list the figures and tables and their formats (Mermaid, PNG, JPEG, or Markdown table), and report validation results and limitations. Include download links for the files you actually deliver, including the ZIP if created. If you cannot deliver the Markdown file, provide the document in the response as described in section 9.
+````
 
 ---
 
