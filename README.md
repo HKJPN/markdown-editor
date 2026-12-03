@@ -1,4 +1,4 @@
-# 🚀 MD//WORKS v1.6.8 —Standalone Markdown Editor for AI-assisted writing
+# 🚀 MD//WORKS v1.6.9—Standalone Markdown Editor for AI-assisted writing
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![No Tracking](https://img.shields.io/badge/tracking-none-green)
