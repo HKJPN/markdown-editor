@@ -386,7 +386,7 @@ graph TD
 ```
 ````
 
-The code is rendered as a diagram in Preview. The rendered diagram is also embedded when using **Print / Save as PDF** and when generating a **Viewer**, **Restricted Viewer**, or **Private Viewer**. If a Mermaid diagram does not display properly, please see "13-19. Mermaid diagrams are not rendered" under "13. Troubleshooting."
+The code is rendered as a diagram in Preview. The rendered diagram is also embedded when using **Print / Save as PDF** and when generating a **Viewer**, **Restricted Viewer**, or **Private Viewer**. If a Mermaid diagram does not display properly, please see [13-19. Mermaid diagrams are not rendered](#13-19-mermaid-diagrams-are-not-rendered).
 
 > **Compatibility:** Mermaid syntax is neither standard Markdown nor GFM. It is an extension provided by MD//WORKS, so other Markdown applications may display the fenced block as source code instead of a diagram.
 
@@ -933,6 +933,12 @@ When reviewing long documents, ask Leo or another AI assistant to output suggest
 
 For advanced prompt examples for technical reports, quality assurance documents, and academic proceedings, see [Appendix 6 in the general MD//WORKS manual](./manual.md#appendix-6-ai-prompt-examples-for-comprehensive-document-revision).
 
+#### Saving an AI Conversation as a Markdown Document
+
+When you reach a stopping point in a discussion or research session, paste the prompt from [Appendix 8 in the general MD//WORKS manual](https://github.com/HKJPN/markdown-editor/blob/main/docs/manual.md#appendix-8-ai-conversation-export) into the chat you want to save. It asks the AI to organize the key points and corrections by topic and include relevant figures, tables, and sources in a Markdown document.
+
+If you receive a ZIP with images, tap it in the Files app to extract it. In MD//WORKS, choose **File > Open**, select the `.md` file, and check it in Preview. To display the images inline, embed them using [3-3. Inserting Images](#3-3-inserting-images). Each image you insert must be 300 KB or less. If the AI cannot attach files, paste the Markdown it returns into a new document.
+
 ### 12-3. Important Notes When Using Browser AI
 
 When you use a browser-based AI assistant, the entire visible document or the selected area may be processed by the AI service. If you are working with confidential information or internal company documents, always check what information is being shared and how your browser manages AI access.
@@ -1114,33 +1120,16 @@ For important long-term records, keep the following files and information togeth
 Do not store the password in plain text in the same location as the encrypted file.
 
 
-### 13-19. Mermaid diagrams are not rendered (syntax and formatting)
+<div>
+<a id="13-19-mermaid-diagrams-are-not-rendered-syntax-and-formatting"></a>
+<a id="13-20-mermaid-diagrams-are-not-rendered-technical-issues"></a>
+</div>
 
-A chart displayed in an AI chat may be specific to that chat interface. If you copy the response into MD//WORKS and the chart is missing, ask the AI to include the diagram as a `mermaid` code block in the Markdown document.
+### 13-19. Mermaid diagrams are not rendered
 
-If Preview shows the diagram as plain code, check the opening and closing lines in the editor. The opening line should contain three backticks followed immediately by `mermaid`. The closing line should contain only three backticks. If an extra code block surrounds the entire document, remove its opening and closing lines, keeping the diagram's own code block intact.
-
-If Preview reports a Mermaid syntax error, copy the error message and the diagram source into the AI chat and ask it to correct that diagram.
-
-When asking an AI to create a document with diagrams, you can add this prompt to your request:
-
-```text
-Prepare the document for MD//WORKS Preview.
-
-1. Include each diagram in its own Mermaid code block in the Markdown document. Open the block with three backticks immediately followed by mermaid. Close it with three backticks on a separate line. Put only the Mermaid source inside the block.
-
-2. For flowcharts, start with flowchart TD (top to bottom) or flowchart LR (left to right). Give each node a short ID such as A, B, or N1. Put the visible label in straight double quotes, as in A["Order received (web)"].
-
-3. Keep each flowchart label on one line and avoid HTML tags such as <br/>. Write one arrow per line. For example, to connect A to both B and C, write A --> B on one line and A --> C on the next.
-
-4. For line and bar charts, use xychart-beta. Write each series as line [12, 18, 15] or bar [12, 18, 15]. If the x-axis lists categories, provide one value per category in each series, in the same order.
-
-5. Provide the finished document as a .md file. If you cannot attach a file, return the Markdown source so I can copy it into MD//WORKS. Keep each diagram's Mermaid code block intact. Do not wrap the entire document in an outer code block.
-```
-
-If a previously working diagram stops rendering, or Preview warns that the document has too many diagrams or that a diagram is too large, see section 13-20.
-
-### 13-20. Mermaid diagrams are not rendered (technical issues)
+* **A diagram is missing after copying from an AI chat.** Ask the AI to include each diagram in its own `mermaid` code block in the Markdown document. To save the whole conversation, see [12-2. Example Use Cases](#12-2-example-use-cases).
+* **Preview shows the Mermaid source.** Compare the opening and closing lines of the code block with the example in [4-8. Inserting Mermaid diagrams](#4-8-inserting-mermaid-diagrams). If a code block surrounds the entire document, remove its opening and closing lines and keep the diagram's own block. If the fences are correct and Preview still shows the source, check your internet connection.
+* **Preview reports a syntax error.** Give the AI the error message and the source of the affected diagram and ask it to correct that diagram.
 
 The Mermaid renderer is loaded from an external CDN when a Mermaid diagram is displayed for the first time. An internet connection is therefore required for the initial rendering of a diagram.
 
