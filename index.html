@@ -6802,6 +6802,18 @@ async function renderMermaidToSvg(source, options = {}) {
   if (!svg || fragment.querySelector?.('script, foreignObject, a')) {
     throw new Error(isJa ? '安全なMermaid SVGを生成できませんでした。' : 'A safe Mermaid SVG could not be generated.');
   }
+  // Restore Mermaid's intrinsic width after the inline style is removed.
+  const viewBox = (svg.getAttribute('viewBox') || '')
+    .replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '')
+    .split(/[ \t\r\n]*,[ \t\r\n]*|[ \t\r\n]+/);
+  const svgNumber = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+  if (viewBox.length === 4 && viewBox.every(value => svgNumber.test(value))) {
+    const values = viewBox.map(Number);
+    const [, , width, height] = values;
+    if (values.every(Number.isFinite) && width > 0 && height > 0) {
+      svg.setAttribute('width', String(width));
+    }
+  }
   const holder = document.createElement('div');
   holder.appendChild(fragment);
   return holder.innerHTML;
