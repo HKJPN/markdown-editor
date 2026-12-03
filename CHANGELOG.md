@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-03 v1.6.9 Candidate
+- Fixed an issue where Mermaid diagrams could appear wider than their original size.
+
 ## 2026-11-26 v1.6.8.3 - Fixed stale previews
 - Fixed stale previews when opening another file while preserving the current preview mode and split width.
 
