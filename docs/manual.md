@@ -596,6 +596,15 @@ You can share a Markdown document with local images, such as one saved from an A
 2. Choose **Viewer**, **Restricted Viewer**, or **Password-protected Viewer**.
 3. If a folder picker appears, select the base folder for the relative image links. For a link such as `![Figure](images/figure.png)`, select the folder that contains the `images` subfolder.
 
+**Browser messages when choosing a folder**
+
+- **If your browser asks whether to upload the files**\
+  The file count shows how many files the page will be allowed to read. MD//WORKS reads only the images referenced by the document and embeds them in the Viewer HTML locally in your browser. The export does not send those images to a server.
+- **If Chrome says the folder cannot be opened because it contains system files**\
+  Chrome may block access to the entire Downloads folder when you use the web app. This message can appear even when there are no system files in the folder. Choose a different folder containing the document and its images.
+
+If you received the document and images in a ZIP file, extract it so that the relative paths between the Markdown file and its images are preserved. When exporting, select the extracted folder. It can be inside Downloads.
+
 You can embed PNG, JPG, JPEG, GIF, and WebP images linked with relative paths, including images in subfolders. If the original files for the newly embedded images total more than 20 MB, MD//WORKS shows their combined size and the estimated export size. You can then continue or cancel.
 
 The 300 KB per image limit in [3-3. Inserting Images](#3-3-inserting-images) applies when you drop an image into the editor to insert it directly into the Markdown document. Viewer export does not apply that per-image limit.
