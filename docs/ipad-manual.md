@@ -246,6 +246,8 @@ With this configuration, you can smoothly view images, navigate through file lin
 
 When you open a Markdown file from the Files app in the web version of MD//WORKS, the browser does not automatically load images or other media from the same folder. This is a standard behavior driven by web browser security specifications (same-origin policy) and is not a malfunction of the application.
 
+To share the document and images in one HTML file, select the base folder for the images if a folder picker appears during Viewer export. See [7-1-1. Embedding Local Images in a Viewer](#7-1-1-embedding-local-images-in-a-viewer) for the steps.
+
 > 💡 **For a small number of images or small image sizes (up to a few tens of MBs in total):**
 > Even if files cannot be automatically loaded from the folder, you can directly embed (drag and drop) images into your Markdown by referring to "3-3. Inserting Images". Images embedded in the created Markdown file have the advantage of being stably displayed inline in any environment.
 
@@ -581,6 +583,19 @@ Recipients of the file can instantly resume editing simply by opening it in a we
 
 For long-term storage guidance, see [13-18. Long-term access and compatibility of encrypted files](#13-18-long-term-access-and-compatibility-of-encrypted-files).
 
+#### 7-1-1. Embedding Local Images in a Viewer
+
+You can share a Markdown document with local images, such as one saved from an AI chat, as a single Viewer HTML file containing both the text and images.
+
+1. Open **File > Export...** and select **Embed local images in the HTML file**. The checkbox is off by default.
+2. Choose **Viewer**, **Restricted Viewer**, or **Password-protected Viewer**.
+3. If a folder picker appears on your device, select the base folder for the relative image links. For a link such as `![Figure](images/figure.png)`, select the folder that contains the `images` subfolder.
+
+You can embed PNG, JPG, JPEG, GIF, and WebP images linked with relative paths, including images in subfolders. If the original files for the newly embedded images total more than 20 MB, MD//WORKS shows their combined size and the estimated export size. You can then continue or cancel.
+
+The 300 KB per image limit in [3-3. Inserting Images](#3-3-inserting-images) applies when you drop an image into the editor to insert it directly into the Markdown document. Viewer export does not apply that per-image limit.
+
+Recipients can open the Viewer HTML and see the images without the original image folder. When you restore the Markdown for editing from a Restricted Viewer or Password-protected Viewer, the original relative image links are restored. Keep the original images if you plan to edit the document again.
 
 ### 7-2. Printing or Saving as PDF
 
@@ -937,7 +952,13 @@ For advanced prompt examples for technical reports, quality assurance documents,
 
 When you reach a stopping point in a discussion or research session, paste the prompt from [Appendix 8 in the general MD//WORKS manual](https://github.com/HKJPN/markdown-editor/blob/main/docs/manual.md#appendix-8-ai-conversation-export) into the chat you want to save. It asks the AI to organize the key points and corrections by topic and include relevant figures, tables, and sources in a Markdown document.
 
-If you receive a ZIP with images, tap it in the Files app to extract it. In MD//WORKS, choose **File > Open**, select the `.md` file, and check it in Preview. To display the images inline, embed them using [3-3. Inserting Images](#3-3-inserting-images). Each image you insert must be 300 KB or less. If the AI cannot attach files, paste the Markdown it returns into a new document.
+If you receive a ZIP with images, tap it in the Files app to extract it. In MD//WORKS, choose **File > Open**, select the `.md` file, and check it in Preview.
+
+To share the document and its figures in one HTML file, embed the images when exporting a Viewer. See [7-1-1. Embedding Local Images in a Viewer](#7-1-1-embedding-local-images-in-a-viewer).
+
+To insert images directly into the Markdown document, see [3-3. Inserting Images](#3-3-inserting-images). Each image you insert must be 300 KB or less.
+
+If the AI cannot attach files, paste the Markdown it returns into a new document.
 
 ### 12-3. Important Notes When Using Browser AI
 
