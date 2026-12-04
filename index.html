@@ -1027,6 +1027,24 @@ body.preview-focus-mode #preview h6 {
 }
 .export-section + .export-section { margin-top:16px; }
 .export-section h4 { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); margin:0 0 8px; }
+.export-embed-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  margin-bottom:8px;
+  font:14px var(--sans);
+  color:var(--text);
+  cursor:pointer;
+}
+.export-image-issue {
+  margin:0 0 8px;
+  max-height:8em;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:var(--danger);
+}
 .print-grid,
 .export-grid { display:flex; flex-direction:column; gap:8px; }
 .print-option,
@@ -2049,16 +2067,21 @@ body.zen-mode #zen-exit-btn { display: flex; }
     <div class="export-body">
       <section class="export-section">
         <h4 id="export-view-share-title"></h4>
+        <label class="export-embed-option">
+          <input id="export-embed-local-images" type="checkbox">
+          <span id="export-embed-local-images-label"></span>
+        </label>
+        <p id="export-image-issue" class="export-image-issue" role="alert" hidden></p>
         <div class="export-grid export-grid-view">
-          <button id="export-viewer-btn" class="export-option" type="button" onclick="runExportAction(exportViewer)">
+          <button id="export-viewer-btn" class="export-option" type="button" onclick="runViewerExportAction(exportViewer)">
             <span class="export-option-title" id="export-viewer-title"></span>
             <span class="export-option-description" id="export-viewer-desc"></span>
           </button>
-          <button id="export-restricted-viewer-btn" class="export-option" type="button" onclick="runExportAction(exportRestrictedViewer)">
+          <button id="export-restricted-viewer-btn" class="export-option" type="button" onclick="runViewerExportAction(exportRestrictedViewer)">
             <span class="export-option-title" id="export-restricted-title"></span>
             <span class="export-option-description" id="export-restricted-desc"></span>
           </button>
-          <button id="export-private-viewer-btn" class="export-option" type="button" onclick="runExportAction(exportPrivateViewer)">
+          <button id="export-private-viewer-btn" class="export-option" type="button" onclick="runViewerExportAction(exportPrivateViewer)">
             <span class="export-option-title" id="export-password-viewer-title"></span>
             <span class="export-option-description" id="export-password-viewer-desc"></span>
           </button>
@@ -2246,6 +2269,14 @@ const T = {
   exportMenu: isJa ? '書き出し...' : 'Export...',
   exportModalTitle: isJa ? '書き出し形式を選択' : 'Choose Export Format',
   exportViewShare: isJa ? '閲覧・共有' : 'View & Share',
+  exportEmbedLocalImages: isJa ? 'ローカル画像をファイル内に埋め込む' : 'Embed local images in the HTML file',
+  exportImageFolderError: isJa ? '画像フォルダーを読み込めませんでした。同じ書き出し形式を選んでフォルダーを選び直すか、閉じて中止してください。' : 'The image folder could not be read. Choose the export format again to select a folder, or close this dialog to cancel.',
+  exportImageMissing: isJa
+    ? '次の画像が見つからないか、読み込めません。同じ書き出し形式を選んでフォルダーを選び直すか、閉じて中止してください。'
+    : 'The following images were missing or could not be read. Choose the export format again to select a folder, or close this dialog to cancel.',
+  exportImageSizeConfirm: isJa
+    ? (source, output) => `元画像の合計 ${source} MB\n書き出し後の推定サイズ 約${output} MB\n\n書き出しを続けますか？`
+    : (source, output) => `Source images ${source} MB\nEstimated export size about ${output} MB\n\nContinue exporting?`,
   exportStandaloneApps: isJa ? 'スタンドアロンApp' : 'Standalone Apps',
   exportViewerTitle: isJa ? 'Viewer' : 'Viewer',
   exportViewerDescription: isJa ? 'Outline付きの標準閲覧用HTMLです。' : 'Standard read-only HTML with a collapsible outline.',
@@ -2820,6 +2851,7 @@ if (updateIndicator) {
 
 set('m-find', T.findMenu); set('m-replace', T.replaceMenu);
 set('export-modal-title', T.exportModalTitle); set('export-view-share-title', T.exportViewShare); set('export-standalone-apps-title', T.exportStandaloneApps);
+set('export-embed-local-images-label', T.exportEmbedLocalImages);
 set('export-viewer-title', T.exportViewerTitle); set('export-viewer-desc', T.exportViewerDescription);
 set('export-restricted-title', T.exportRestrictedTitle); set('export-restricted-desc', T.exportRestrictedDescription);
 set('export-password-viewer-title', T.exportPasswordViewerTitle); set('export-password-viewer-desc', T.exportPasswordViewerDescription);
@@ -4192,9 +4224,13 @@ let privateSession = { passphrase: null, key: null };
 let secureStoreUnavailable = false;
 
 function bytesToB64(bytes) {
-  let bin = "";
-  bytes.forEach((b) => { bin += String.fromCharCode(b); });
-  return btoa(bin);
+  if (typeof bytes.toBase64 === 'function') return bytes.toBase64();
+  const chunks = [];
+  const chunkSize = 24 * 1024; // Multiple of three so only the final chunk can have padding.
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    chunks.push(btoa(String.fromCharCode(...bytes.subarray(offset, offset + chunkSize))));
+  }
+  return chunks.join('');
 }
 function b64ToBytes(b64) {
   const bin = atob(b64);
@@ -9518,17 +9554,166 @@ function serializeViewerMathState(rendered) {
   return items.length === rendered.math.size && items.length ? { version: 1, marker: rendered.marker, items } : null;
 }
 
-async function createViewerRenderPackage(markdownText) {
+const VIEWER_IMAGE_CONFIRM_BYTES = 20_000_000;
+const VIEWER_IMAGE_MIME = new Map([
+  ['png', 'image/png'], ['jpg', 'image/jpeg'], ['jpeg', 'image/jpeg'],
+  ['gif', 'image/gif'], ['webp', 'image/webp']
+]);
+
+function getViewerImagePath(src) {
+  const value = src.trim();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return null;
+  const rawPath = value.split(/[?#]/, 1)[0];
+  if (!rawPath || rawPath.startsWith('/') || rawPath.endsWith('/')) return null;
+
+  const parts = [];
+  try {
+    for (const part of rawPath.split('/')) {
+      const name = decodeURIComponent(part);
+      // Check after decoding so escaped separators cannot change the lookup root.
+      if (/[\\/:\u0000-\u001f\u007f]/.test(name)) return null;
+      if (!name || name === '.') continue;
+      if (name === '..') {
+        if (!parts.length) return null;
+        parts.pop();
+      } else {
+        parts.push(name);
+      }
+    }
+  } catch {
+    return null;
+  }
+  return parts.join('/');
+}
+
+function collectViewerImages(root) {
+  const images = new Map();
+  for (const node of root.querySelectorAll('img[src]')) {
+    const path = getViewerImagePath(node.getAttribute('src'));
+    const extension = path?.match(/\.([a-z]+)$/i)?.[1].toLowerCase();
+    const mime = VIEWER_IMAGE_MIME.get(extension);
+    if (!mime) continue;
+    if (!images.has(path)) images.set(path, { mime, nodes: [] });
+    images.get(path).nodes.push(node);
+  }
+  return images;
+}
+
+function pickViewerImageDirectoryFiles() {
+  return new Promise((resolve, reject) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    if (!('webkitdirectory' in input)) {
+      reject(new Error('Directory selection is unavailable'));
+      return;
+    }
+    input.webkitdirectory = true;
+    input.hidden = true;
+    input.addEventListener('change', () => {
+      const files = Array.from(input.files);
+      input.remove();
+      resolve(files);
+    }, { once: true });
+    input.addEventListener('cancel', () => {
+      input.remove();
+      resolve(null);
+    }, { once: true });
+    document.body.appendChild(input);
+    input.click();
+  });
+}
+
+async function pickViewerImageFiles(paths) {
+  if (window.isSecureContext && window.top === window && location.protocol !== 'file:' && window.showDirectoryPicker) {
+    const root = await window.showDirectoryPicker({ mode: 'read' });
+    const files = new Map();
+    for (const path of paths) {
+      const parts = path.split('/');
+      const filename = parts.pop();
+      try {
+        let directory = root;
+        for (const part of parts) directory = await directory.getDirectoryHandle(part);
+        const handle = await directory.getFileHandle(filename);
+        files.set(path, await handle.getFile());
+      } catch (error) {
+        if (!['NotFoundError', 'TypeMismatchError', 'NotAllowedError', 'NotReadableError'].includes(error.name)) throw error;
+      }
+    }
+    return files;
+  }
+
+  const selection = await pickViewerImageDirectoryFiles();
+  if (!selection) return null;
+  const files = new Map();
+  for (const file of selection) {
+    const relativePath = file.webkitRelativePath;
+    const separator = relativePath.indexOf('/');
+    if (separator === -1) continue;
+    const path = relativePath.slice(separator + 1);
+    if (paths.has(path)) files.set(path, file);
+  }
+  return files;
+}
+
+function confirmViewerImageSize(images, files, template, math, markdownText, format) {
+  let originalBytes = 0;
+  for (const file of files.values()) originalBytes += file.size;
+  if (originalBytes <= VIEWER_IMAGE_CONFIRM_BYTES) return true;
+
+  let imageBytes = 0;
+  for (const [path, { mime, nodes }] of images) {
+    const urlBytes = `data:${mime};base64,`.length + 4 * Math.ceil(files.get(path).size / 3);
+    for (const node of nodes) imageBytes += urlBytes - new Blob([node.getAttribute('src')]).size;
+  }
+  const html = template.innerHTML;
+  const mathBytes = new Blob([JSON.stringify(math)]).size;
+  let outputBytes = new Blob([html]).size + imageBytes + mathBytes;
+  if (format !== 'standard') {
+    const markdownBytes = new Blob([JSON.stringify(markdownText)]).size;
+    const displayBytes = new Blob([JSON.stringify(html)]).size + imageBytes + mathBytes;
+    const encodedSize = bytes => 4 * Math.ceil((bytes + 16) / 3); // AES-GCM tag and Base64.
+    outputBytes = format === 'restricted'
+      ? encodedSize(displayBytes) + encodedSize(markdownBytes)
+      : encodedSize(displayBytes + markdownBytes);
+  }
+  outputBytes += 12_000; // Approximate Viewer shell, scripts, and metadata.
+  const locale = isJa ? 'ja' : 'en';
+  return confirm(T.exportImageSizeConfirm(
+    (originalBytes / 1_000_000).toLocaleString(locale, { maximumFractionDigits: 6 }),
+    (outputBytes / 1_000_000).toLocaleString(locale, { maximumFractionDigits: 1 })
+  ));
+}
+
+async function createViewerRenderPackage(markdownText, { embedImages = false, format = 'standard' } = {}) {
   const rendered = safePreviewMarkdownHtml(markdownText, { editorMermaid: true });
   const hasMath = rendered.math instanceof Map && rendered.math.size > 0;
   const hasMermaid = rendered.diagrams instanceof Map && rendered.diagrams.size > 0;
-  if (!hasMath && !hasMermaid) return { html: safeMarkdownHtml(markdownText), math: null };
-
   const math = hasMath ? serializeViewerMathState(rendered) : null;
-  if (!hasMermaid) return math ? { html: rendered.html, math } : { html: safeMarkdownHtml(markdownText), math: null };
+  const html = math || hasMermaid ? rendered.html : safeMarkdownHtml(markdownText);
+  if (!hasMermaid && !embedImages) return { html, math };
 
   const template = document.createElement('template');
-  template.innerHTML = rendered.html;
+  template.innerHTML = html;
+  const images = embedImages ? collectViewerImages(template.content) : new Map();
+  let files;
+  if (images.size) {
+    // Open the picker before any asynchronous rendering can consume the click's activation.
+    try {
+      files = await pickViewerImageFiles(images);
+    } catch (error) {
+      if (error.name !== 'AbortError') openExportModal(T.exportImageFolderError);
+      return null;
+    }
+    if (!files) return null;
+    const missing = [...images.keys()].filter(path => !files.has(path));
+    if (missing.length) {
+      openExportModal(`${T.exportImageMissing}\n${missing.join('\n')}`);
+      return null;
+    }
+  } else if (!hasMermaid) {
+    return { html, math };
+  }
+
   let mermaidApi = null;
   let mermaidLoadError = null;
   const needsRenderer = Array.from(rendered.diagrams.values()).some(item => !item.limitReason);
@@ -9570,6 +9755,20 @@ async function createViewerRenderPackage(markdownText) {
     }
   }
 
+  if (files) {
+    if (!confirmViewerImageSize(images, files, template, math, markdownText, format)) return null;
+    for (const [path, { mime, nodes }] of images) {
+      const file = files.get(path);
+      let url;
+      try {
+        url = await readFileAsDataUrl(file.slice(0, file.size, mime));
+      } catch {
+        openExportModal(`${T.exportImageMissing}\n${path}`);
+        return null;
+      }
+      for (const node of nodes) node.setAttribute('src', url);
+    }
+  }
   return { html: template.innerHTML, math };
 }
 
@@ -9807,13 +10006,14 @@ ${hasMath ? `<script id="mdworks-viewer-math" type="application/json">${safeScri
 }
 
 // --- NEW: exportViewer ---
-async function exportViewer() {
+async function exportViewer(embedImages = false) {
   if (!guardEditorCommand()) return;
   closeMenus();
   try {
     const rawTitle = (filenameInput.value || '').replace(/\.[^/.]+$/, '').trim() || 'document';
     const title = rawTitle || 'document';
-    const renderPackage = await createViewerRenderPackage(editor.value);
+    const renderPackage = await createViewerRenderPackage(editor.value, { embedImages });
+    if (!renderPackage) return;
     const viewerHtml = buildViewerHtml(renderPackage.html, title, {
       math: renderPackage.math,
       notice: T.viewerPlainNotice,
@@ -9905,7 +10105,19 @@ ${viewerMermaidCss()}
 </html>`;
 }
 
-async function exportRestrictedViewer() {
+function requestRestrictedViewerPassword() {
+  const password = prompt(T.restrictedViewerRecoveryPassword);
+  if (!password) return null;
+  const confirmation = prompt(T.restrictedViewerRecoveryPasswordConfirm);
+  if (!confirmation) return null;
+  if (password !== confirmation) {
+    toast(T.restrictedViewerPasswordMismatch);
+    return null;
+  }
+  return password;
+}
+
+async function exportRestrictedViewer(embedImages = false) {
   if (!guardEditorCommand()) return;
   closeMenus();
   if (!window.crypto || !crypto.subtle || !window.TextEncoder || !window.TextDecoder) {
@@ -9913,23 +10125,20 @@ async function exportRestrictedViewer() {
     return;
   }
 
-  let recoveryPassword = prompt(T.restrictedViewerRecoveryPassword);
-  if (!recoveryPassword) return;
-  const confirmation = prompt(T.restrictedViewerRecoveryPasswordConfirm);
-  if (!confirmation) return;
-  if (recoveryPassword !== confirmation) {
-    toast(T.restrictedViewerPasswordMismatch);
-    recoveryPassword = null;
-    return;
-  }
-
+  let recoveryPassword = embedImages ? null : requestRestrictedViewerPassword();
+  if (!embedImages && !recoveryPassword) return;
   try {
     showLoader(T.creatingRestrictedViewer);
     const rawTitle = (filenameInput.value || '').replace(/\.[^/.]+$/, '').trim() || 'document';
     const title = rawTitle || 'document';
     const originalFilename = ensureMarkdownFilename(filenameInput.value.trim() || `${title}.md`);
     const createdAt = new Date().toISOString();
-    const renderPackage = await createViewerRenderPackage(editor.value);
+    const markdown = editor.value;
+    const lineEnding = documentLineEnding;
+    const renderPackage = await createViewerRenderPackage(markdown, { embedImages, format: 'restricted' });
+    if (!renderPackage) return;
+    if (embedImages) recoveryPassword = requestRestrictedViewerPassword();
+    if (!recoveryPassword) return;
     const displayPayload = {
       v: 1,
       type: 'mdworks-restricted-viewer-display',
@@ -9945,8 +10154,8 @@ async function exportRestrictedViewer() {
       filename: originalFilename,
       createdAt,
       format: RESTRICTED_VIEWER_FORMAT,
-      markdown: editor.value,
-      lineEnding: documentLineEnding
+      markdown,
+      lineEnding
     };
     const box = {
       format: RESTRICTED_VIEWER_FORMAT,
@@ -10126,7 +10335,7 @@ ${viewerMermaidCss()}
 }
 
 // --- NEW: exportPrivateViewer ---
-async function exportPrivateViewer() {
+async function exportPrivateViewer(embedImages = false) {
   if (!guardEditorCommand()) return;
   closeMenus();
 
@@ -10135,22 +10344,27 @@ async function exportPrivateViewer() {
     return;
   }
 
-  const passphrase = getPrivateAppPassphrase('viewer');
-  if (!passphrase) return;
+  let passphrase = embedImages ? null : getPrivateAppPassphrase('viewer');
+  if (!embedImages && !passphrase) return;
 
   try {
     showLoader(T.creatingPrivateViewer);
     const rawTitle = (filenameInput.value || '').replace(/\.[^/.]+$/, '').trim() || 'document';
     const title = rawTitle || 'document';
-    const renderPackage = await createViewerRenderPackage(editor.value);
+    const markdown = editor.value;
+    const lineEnding = documentLineEnding;
+    const renderPackage = await createViewerRenderPackage(markdown, { embedImages, format: 'private' });
+    if (!renderPackage) return;
+    if (embedImages) passphrase = getPrivateAppPassphrase('viewer');
+    if (!passphrase) return;
     const payload = {
       v: 1,
       type: 'mdworks-private-viewer',
       contentType: 'sanitized-html',
       title,
       createdAt: new Date().toISOString(),
-      markdown: editor.value,
-      lineEnding: documentLineEnding,
+      markdown,
+      lineEnding,
       html: renderPackage.html,
       math: renderPackage.math
     };
@@ -11868,9 +12082,12 @@ function setExportModalState(isOpen) {
   modal.setAttribute('data-state', isOpen ? 'open' : 'closed');
 }
 
-function openExportModal() {
+function openExportModal(imageIssue = '') {
   if (!guardEditorCommand()) return;
   closeMenus();
+  const issue = document.getElementById('export-image-issue');
+  issue.hidden = !imageIssue;
+  issue.textContent = imageIssue;
   setExportModalState(true);
   const firstButton = document.getElementById('export-viewer-btn');
   if (firstButton) firstButton.focus({ preventScroll: true });
@@ -11888,6 +12105,19 @@ function closeExportModal() {
 function runExportAction(action) {
   closeExportModal();
   if (typeof action === 'function') action();
+}
+
+let viewerExportPending = false;
+async function runViewerExportAction(action) {
+  if (viewerExportPending) return;
+  const embedImages = document.getElementById('export-embed-local-images').checked;
+  closeExportModal();
+  viewerExportPending = true;
+  try {
+    await action(embedImages);
+  } finally {
+    viewerExportPending = false;
+  }
 }
 
 function setPrintModalState(isOpen) {
