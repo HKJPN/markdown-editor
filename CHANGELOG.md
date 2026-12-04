@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-04 v1.6.9 - Image embadding
+- Added optional local image embedding to all three Viewer export formats.
+
 ## 2026-12-03 v1.6.9 Candidate
 - Fixed an issue where Mermaid diagrams could appear wider than their original size.
 
