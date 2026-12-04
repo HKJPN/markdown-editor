@@ -49,6 +49,13 @@ Great answers, comparisons, and ideas shouldn't get buried in chat history. Past
 * **Capture in one step:** Organize long threads into structured Markdown ready to keep. → [Get the export prompt](docs/manual.md#appendix-8-ai-conversation-export)
 * **Build and share in MD//WORKS:** Add your own notes, reuse sections in other projects, or export a password-protected Viewer for read-only sharing. → [See how to save and preview your document](docs/manual.md#saving-an-ai-conversation-as-a-markdown-document)
 
+## 🖼️ Self-Contained Image Embedding
+
+You can now embed images directly into your exported HTML Viewer files.
+
+- **Effortless setup:** Simply check **"Embed local images"** during export and select your image folder.
+- **Truly portable sharing:** No need to bundle separate image folders—recipients just open the single Viewer HTML file to read both text and images seamlessly.
+
 ### 🛡️ Security updates & fixes
 
 * **Security:** Includes a security update.
