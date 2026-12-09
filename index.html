@@ -1032,10 +1032,15 @@ body.preview-focus-mode #preview h6 {
   align-items:center;
   gap:8px;
   min-height:36px;
-  margin-bottom:8px;
   font:14px var(--sans);
   color:var(--text);
   cursor:pointer;
+}
+.export-embed-description {
+  margin:0 0 10px 24px;
+  color:var(--text2);
+  font:12px/1.45 var(--sans);
+  overflow-wrap:anywhere;
 }
 .export-image-issue {
   margin:0 0 8px;
@@ -2068,9 +2073,10 @@ body.zen-mode #zen-exit-btn { display: flex; }
       <section class="export-section">
         <h4 id="export-view-share-title"></h4>
         <label class="export-embed-option">
-          <input id="export-embed-local-images" type="checkbox">
+          <input id="export-embed-local-images" type="checkbox" aria-describedby="export-embed-local-images-description">
           <span id="export-embed-local-images-label"></span>
         </label>
+        <p id="export-embed-local-images-description" class="export-embed-description"></p>
         <p id="export-image-issue" class="export-image-issue" role="alert" hidden></p>
         <div class="export-grid export-grid-view">
           <button id="export-viewer-btn" class="export-option" type="button" onclick="runViewerExportAction(exportViewer)">
@@ -2270,6 +2276,9 @@ const T = {
   exportModalTitle: isJa ? '書き出し形式を選択' : 'Choose Export Format',
   exportViewShare: isJa ? '閲覧・共有' : 'View & Share',
   exportEmbedLocalImages: isJa ? 'ローカル画像をファイル内に埋め込む' : 'Embed local images in the HTML file',
+  exportEmbedLocalImagesDescription: isJa
+    ? '「アップロード」と表示されますが、埋め込みはブラウザー内でローカルに処理されます'
+    : 'The browser may say “Upload.” Images are embedded locally in your browser.',
   exportImageFolderError: isJa ? '画像フォルダーを読み込めませんでした。同じ書き出し形式を選んでフォルダーを選び直すか、閉じて中止してください。' : 'The image folder could not be read. Choose the export format again to select a folder, or close this dialog to cancel.',
   exportImageMissing: isJa
     ? '次の画像が見つからないか、読み込めません。同じ書き出し形式を選んでフォルダーを選び直すか、閉じて中止してください。'
@@ -2852,6 +2861,7 @@ if (updateIndicator) {
 set('m-find', T.findMenu); set('m-replace', T.replaceMenu);
 set('export-modal-title', T.exportModalTitle); set('export-view-share-title', T.exportViewShare); set('export-standalone-apps-title', T.exportStandaloneApps);
 set('export-embed-local-images-label', T.exportEmbedLocalImages);
+set('export-embed-local-images-description', T.exportEmbedLocalImagesDescription);
 set('export-viewer-title', T.exportViewerTitle); set('export-viewer-desc', T.exportViewerDescription);
 set('export-restricted-title', T.exportRestrictedTitle); set('export-restricted-desc', T.exportRestrictedDescription);
 set('export-password-viewer-title', T.exportPasswordViewerTitle); set('export-password-viewer-desc', T.exportPasswordViewerDescription);
@@ -3653,6 +3663,7 @@ function syncFilenameInputState() {
 
 //#region [JS-03] SECURE STORAGE & ENCRYPTION LOGIC
 // DOMPurify Hooks
+const MARKDOWN_HEADING_SELECTOR = 'h1,h2,h3,h4,h5,h6';
 const MARKDOWN_SANITIZE_CONFIG = Object.freeze({
   ALLOWED_TAGS: ['h1','h2','h3','h4','h5','h6','p','br','hr','strong','b','em','i','s','del','code','pre','blockquote','ul','ol','li','table','thead','tbody','tr','th','td','a','img','input','sup','sub','video','source'],
   ALLOWED_ATTR: ['href','title','target','rel','alt','src','class','type','controls','checked','disabled','aria-checked','colspan','rowspan','align'],
@@ -3826,7 +3837,7 @@ function decorateSanitizedMarkdownHtml(html, footnoteState) {
     template.content.querySelectorAll(`.${marker}`).forEach(el => el.classList.remove(marker));
   }
 
-  template.content.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(heading => {
+  template.content.querySelectorAll(MARKDOWN_HEADING_SELECTOR).forEach(heading => {
     heading.id = slugifyHeading(getHeadingTextWithoutFootnotes(heading), used);
   });
   return template.innerHTML;
@@ -5768,7 +5779,9 @@ function cleanPreviewClipboardHtml(container) {
       return;
     }
     Array.from(el.attributes).forEach(attr => {
-      if (!allowedAttrs.has(attr.name.toLowerCase())) el.removeAttribute(attr.name);
+      const name = attr.name.toLowerCase();
+      if (name === 'id' && el.matches(MARKDOWN_HEADING_SELECTOR)) return;
+      if (!allowedAttrs.has(name)) el.removeAttribute(attr.name);
     });
     if (el.tagName === 'A') {
       const href = el.getAttribute('href') || '';
@@ -5822,7 +5835,18 @@ function cleanPreviewClipboardHtml(container) {
 function buildPreviewClipboardPayload(selection) {
   const range = selection.getRangeAt(0);
   const container = document.createElement('div');
-  container.appendChild(range.cloneContents());
+  const contents = range.cloneContents();
+  const ancestor = range.commonAncestorContainer;
+  const element = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
+  const heading = element?.closest(MARKDOWN_HEADING_SELECTOR);
+  // cloneContents omits the heading element when the selection stays inside it.
+  if (heading?.id) {
+    const headingClone = heading.cloneNode(false);
+    headingClone.appendChild(contents);
+    container.appendChild(headingClone);
+  } else {
+    container.appendChild(contents);
+  }
   cleanPreviewClipboardHtml(container);
   const plainText = (container.innerText || container.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
   const html = `<div style="color: #000; background: #fff; font-family: sans-serif;">${container.innerHTML}</div>`;
