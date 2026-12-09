@@ -61,6 +61,7 @@ You can now embed images directly into your exported HTML Viewer files.
 * **Security:** Includes a security update.
 * **File switching:** Fixed stale previews when switching between files.
 * **Mermaid diagrams:** Fixed an issue where diagrams reverted to source text during resizing.
+* **Heading & TOC links:** Preserves heading IDs during rich copy, improving compatibility for internal links such as tables of contents.
 
 → [See the changelog](CHANGELOG.md)
 
