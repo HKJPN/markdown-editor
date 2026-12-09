@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## 2026-12-09 v1.6.9 - Improved internal link compatibility
+- Improved internal link compatibility in rich-text copy by preserving heading IDs.
+
 ## 2026-12-04 v1.6.9 - Image embadding
 - Added optional local image embedding to all three Viewer export formats.
 
