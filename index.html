@@ -914,6 +914,7 @@ body.preview-focus-mode #preview h6 {
   background:linear-gradient(180deg, rgba(29,35,49,.98), rgba(17,21,31,.98));
   border: 1px solid rgba(255,255,255,.085); border-radius: 18px; width: 600px; max-width:90%; max-height: 85vh; display:flex; flex-direction:column; box-shadow: var(--shadow-lg), var(--glow); overflow:hidden;
 }
+.rn-content { max-height:85dvh; }
 .update-content {
   background:var(--surface);
   border: 1px solid var(--border); border-radius: 18px; width: 600px; max-width:90%; max-height: 85vh; display:flex; flex-direction:column; box-shadow: var(--shadow-lg), var(--glow); overflow:hidden;
@@ -2207,9 +2208,10 @@ const PREVIEW_SHORTCUT_ARIA = isApplePlatform ? 'Meta+Shift+V' : 'Control+Shift+
 
 const isJa = (navigator.language || navigator.languages?.[0] || '').startsWith('ja');
 document.documentElement.lang = isJa ? 'ja' : 'en';
-const APP_VERSION = '1.6.8';
+const APP_VERSION = '1.6.9';
 const APP_VERSION_LABEL = `v${APP_VERSION}`;
 const RELEASE_NOTES_VERSION = `${APP_VERSION}-release`;
+const RELEASE_NOTES_DOCS_BASE_URL = 'https://github.com/HKJPN/markdown-editor/blob/main';
 const LEGACY_DEFAULT_MARKDOWN_SAMPLES = [
   `# MD//WORKS エディタ
 
@@ -2764,33 +2766,51 @@ MD//WORKS is a Markdown editor focused on safe writing, previewing, and portable
 
 `,
 
-  releaseNotesTitle: isJa ? `MD//WORKS ${APP_VERSION_LABEL} の更新内容` : `What’s new in MD//WORKS ${APP_VERSION_LABEL}`,
+  releaseNotesTitle: isJa ? `🎉 ${APP_VERSION_LABEL} の新機能` : `🎉 What's New in ${APP_VERSION_LABEL}`,
   releaseNotesClose: isJa ? '閉じる' : 'Close',
   releaseNotesContinue: isJa ? '編集画面へ' : 'Continue to editor',
   releaseNotesContent: isJa ? `
-### 不可視文字の表示が既定でオンに
-改行や余分な空白が、入力中に目立ちすぎない記号で表示されます。「表示」メニューの「不可視文字を表示」で切り替えられます。すでに設定している場合は、その設定が引き続き適用されます。
+### 💡 AIとの会話を、ずっと使える知識資産へ
 
-### ショートカットでプレビューを切り替え
-**Ctrl+Shift+V**（macOSでは**Cmd+Shift+V**）を押すたびに、「編集のみ → 分割プレビュー → Focused Preview」の順に切り替わります。
+AIの良回答やひらめきを、チャット履歴に埋もれさせない。
 
-### 文書の改行コードを保持
-不可視文字を表示すると、LFは「↓」、CRLFは「↵」で表示されます。ファイル保存、自動保存、履歴からの復元、スタンドアロンアプリへのエクスポートでも、文書の改行コードが保持されます。改行コードが混在している場合や単独のCRがある場合は、LFに統一されます。
+新しいエクスポート用プロンプトを使えば、AIとの会話を編集・再利用できるMarkdown文書に。MD//WORKSで育て、パスワード保護付きViewerで共有できます。
 
-### iPadでのキーボード表示時の動作を改善
-画面キーボードを開いたときのエディターの表示位置を改善しました。
+[エクスポート用プロンプトを取得する →](${RELEASE_NOTES_DOCS_BASE_URL}/docs/manual-ja.md#appendix-8-ai-conversation-export)
+
+### 🖼️ 画像もまとめて、1ファイルで共有
+
+HTML Viewerにローカル画像を埋め込めるようになりました。画像フォルダーの同封はもう必要ありません。
+
+### 🛡️ より安全に、より快適に
+
+* セキュリティアップデート
+* ファイル切り替え時のプレビュー修正
+* Mermaid図のリサイズ修正
+* リッチコピー時の目次リンクの互換性向上
+
+[詳しい変更履歴を見る →](${RELEASE_NOTES_DOCS_BASE_URL}/CHANGELOG.md)
 ` : `
-### Show Invisibles is now on by default
-Subtle markers show line breaks and extra whitespace as you type. You can toggle Show Invisibles in the View menu. Your saved preference still applies.
+### 💡 Turn AI conversations into lasting knowledge
 
-### Switch preview modes with a shortcut
-Press **Ctrl+Shift+V** (**Cmd+Shift+V** on macOS) to cycle through Editor Only → Split Preview → Focused Preview.
+Great answers deserve better than getting buried in your chat history.
 
-### Keep your document’s line endings
-Show Invisibles displays LF (↓) and CRLF (↵). Your document’s line endings are preserved when saving files, using AutoSave, restoring from history, or exporting a standalone app. Mixed line endings and lone CR are normalized to LF.
+Use our new export prompt to turn AI conversations into portable, editable Markdown documents. Build on your ideas in MD//WORKS and share them with a password-protected Viewer.
 
-### Improved iPad keyboard behavior
-The editor is positioned more reliably when the on-screen keyboard opens.
+[Get the AI export prompt →](${RELEASE_NOTES_DOCS_BASE_URL}/docs/manual.md#appendix-8-ai-conversation-export)
+
+### 🖼️ One file. Images included.
+
+Embed local images directly into your HTML Viewer. Share a single file without worrying about missing images or separate folders.
+
+### 🛡️ More secure. More reliable.
+
+* Security update
+* Fixed stale previews when switching files
+* Fixed Mermaid diagram resizing
+* Improved internal links in rich-text copy
+
+[View the full changelog →](${RELEASE_NOTES_DOCS_BASE_URL}/CHANGELOG.md)
 `};
 
 const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -12026,7 +12046,7 @@ function openUpdateModal() {
   const active = document.activeElement;
   updateModalReturnFocus = active && typeof active.focus === 'function' ? active : document.getElementById('update-indicator');
   closeMenus();
-  set('update-current-version', `v${normalizeVersion(APP_VERSION)}`);
+  set('update-current-version', APP_VERSION_LABEL);
   set('update-latest-version', `v${availableUpdateVersion}`);
   setUpdateModalState(true);
   const downloadButton = document.getElementById('update-download-btn');
