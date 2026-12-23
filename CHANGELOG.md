@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-24 v1.6.9 - Official Release
+- 🎅🏻Merry Xmas ̗̀🎁
 
 ## 2026-12-09 v1.6.9 - Improved internal link compatibility
 - Improved internal link compatibility in rich-text copy by preserving heading IDs.
