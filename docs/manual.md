@@ -625,6 +625,10 @@ To export as a PDF, choose **Save as PDF** as the destination in your browser’
 - **Markdown Source ☑ Include Line Numbers**  
   Prints the Markdown source with logical line numbers. This is useful for line-by-line review and comments on academic papers, patent drafts, code, and other long-form documents.
 
+> 💡 **Collaborative review with line numbers**
+> A PDF of your Markdown source with line numbers makes it easy for reviewers to refer to specific passages, such as "Please revise line 128." In MD//WORKS, select **Edit > Go to Line...** to jump directly to that line.
+> Line numbers change when lines are added or deleted, so use the same version of the source document and the PDF.
+
 ![Image: Print Menu](<./images/printE.jpg>)
 
 > When printing or saving as PDF, use **File > Print / Save as PDF...** in MD//WORKS instead of the browser’s standard Ctrl+P shortcut. Ctrl+P prints the current browser screen directly, which may include the app UI or cause page breaks to differ from MD//WORKS’ optimized print output.
@@ -683,14 +687,38 @@ The Find and Replace panel provides the following options:
 | Case Sensitive | Matches uppercase and lowercase letters exactly |
 | Whole Word | Matches complete words only. If a Japanese search term yields no matches, turn this option off. |
 
-### 8-4. Formatting Markdown
+### 8-4. Going to a Specific Line
+
+Go to Line lets you jump directly to a line in your Markdown source. It is especially useful when reviewing long documents, following feedback from collaborators or AI assistants, or editing source code.
+
+1. Select **Edit > Go to Line...** or press **Ctrl+G / ⌘G**.
+2. The current line number is already selected. Type the line number you want to go to.
+3. Press **Enter** or click **Go**. The cursor moves to the beginning of the specified line.
+
+For example, to jump to line 128 on Windows, press **Ctrl+G → 128 → Enter**.
+
+Press **Esc** or click **Cancel** to return to where you were without moving the cursor.
+
+* **Logical line numbers**: The Markdown source starts at line 1. Each line break starts a new line. Blank lines count, and visual line wrapping does not affect line numbers. Use source line numbers, not preview rows or PDF page numbers.
+* **Line number visibility**: Go to Line works even when line numbers are hidden. See "9-3. Showing Line Numbers" for details.
+* **Number input**: Both standard and full-width digits are accepted.
+* **Using Go to Line with Find**: You can jump to a specific line while the Find and Replace panel remains open. Your search term and highlighted matches are preserved.
+
+> 💡 **Reviewing documents by line number**
+> Share a PDF of your Markdown source with line numbers included. When a reviewer asks you to revise the wording on line 128, you can jump straight to it.
+> Adding or deleting lines changes the numbering of subsequent lines, so make sure everyone is reviewing the same version of the document.
+
+> **Note**
+> Go to Line is unavailable in Focused Preview. Return to the editor or split preview to use it.
+
+### 8-5. Formatting Markdown
 
 
 
 Select **Format > Format Markdown** to remove trailing whitespace and reduce runs of blank lines throughout the document.
 Running this before sharing, submitting, or exporting helps keep the document clean and consistent. Formatting also affects code blocks. If spacing or blank lines matter in a code sample, check it after formatting.
 
-### 8-5. Inserting a Table of Contents
+### 8-6. Inserting a Table of Contents
 Selecting **Format > Insert / Update TOC** automatically generates a clickable, linked table of contents based on the headings (`#` to `###` / H1 to H3) in your document.
 
 > 💡 **Tip: Choosing the Right Tool**
@@ -759,6 +787,9 @@ Key features and considerations include:
 * **No Impact on Preview or Outputs**: Line numbers will not appear in the Preview panel, preview printing, or any exported Viewers and standalone applications.
 
 This is highly useful for organizing long documents, exchanging precise editing feedback (e.g., "please correct line X"), or doing light coding.
+
+> 💡 **Jump to a specific line**
+> Press **Ctrl+G / ⌘G** to jump directly to a line, even when line numbers are hidden. See "8-4. Going to a Specific Line" for details.
 
 ### 9-4. Highlighting the Current Line
 Select **View > Highlight Current Line** to apply a subtle background highlight to the logical line where the cursor (input focus) is currently positioned. This feature is enabled by default.
@@ -950,6 +981,7 @@ Common shortcuts include:
 | Select All | Ctrl+A / ⌘A |
 | Find | Ctrl+F / ⌘F |
 | Replace | Ctrl+H |
+| Go to Line | Ctrl+G / ⌘G |
 | Cycle preview modes | Ctrl+Shift+V / ⌘⇧V |
 | Close the frontmost panel or modal | ⌘ + . or Esc |
 | Clear search highlights | Esc (when no panel or modal is open) |

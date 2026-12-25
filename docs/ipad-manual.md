@@ -622,6 +622,10 @@ To export as a PDF, choose **Save as PDF** as the destination in your browser’
 - **Markdown Source ☑ Include Line Numbers**  
   Prints the Markdown source with logical line numbers. This is useful for line-by-line review and comments on academic papers, patent drafts, code, and other long-form documents.
 
+> 💡 **Collaborative review with line numbers**
+> A PDF of your Markdown source with line numbers makes it easy for reviewers to refer to specific passages, such as "Please revise line 128." In MD//WORKS, tap **Edit > Go to Line...** to jump directly to that line.
+> Line numbers change when lines are added or deleted, so use the same version of the source document and the PDF.
+
 > 💡 When exporting a PDF from the iPad's default browser, "Safari", browser specifications will cause a warning to appear asking for automatic printing permission, and the URL will be forcibly printed on the page. If you wish to create a plain PDF without headers and footers (URL text), please open this editor using a different browser app, such as Firefox or Brave, and perform the export.
 >
 > When printing or saving as PDF, use **File > Print / Save as PDF...** in MD//WORKS instead of the browser’s standard Ctrl+P shortcut. Ctrl+P prints the current browser screen directly, which may include the app UI or cause page breaks to differ from MD//WORKS’ optimized print output.
@@ -671,12 +675,39 @@ The Find and Replace panel provides the following options:
 | Case Sensitive | Matches uppercase and lowercase letters exactly |
 | Whole Word | Matches complete words only. If a Japanese search term yields no matches, turn this option off. |
 
-### 8-4. Formatting Markdown
+### 8-4. Going to a Specific Line
+
+Go to Line lets you move directly to a specific line in a long document without having to scroll through multiple screens.
+
+1. Tap **Edit > Go to Line...**.
+2. The current line number is already selected. Enter the line number you want to go to.
+3. Tap **Go**. The cursor moves to the beginning of the specified line.
+
+Tap **Cancel** to return without moving the cursor.
+
+**Using an external keyboard**
+
+Press **⌘G**, type the line number, and press **Return**. Press **Esc** to cancel.
+
+For example, to jump to line 128, press **⌘G → 128 → Return**.
+
+* **Logical line numbers**: The Markdown source starts at line 1. Each line break starts a new line, and blank lines count. Rotating your iPad or changing the width of the editor may change how text wraps, but the line numbers stay the same. Use source line numbers, not preview rows or PDF page numbers.
+* **Line number visibility**: Go to Line works even when line numbers are hidden. See "9-3. Showing Line Numbers" for details.
+* **Number input**: Both standard and full-width digits are accepted.
+* **Using Go to Line with Find**: You can jump to a specific line while keeping the Find and Replace panel open without losing your search term or highlighted matches.
+
+> 💡 **Reviewing documents across devices**
+> If you create a PDF of your Markdown source with line numbers on your PC, you can use those numbers to locate the corresponding text on your iPad. Make sure the PDF and the Markdown document are from the same version.
+
+> **Note**
+> Go to Line is unavailable in Focused Preview. Return to the editor or split preview to use it. If the keyboard shortcut conflicts with your browser or iPadOS, use the Edit menu instead.
+
+### 8-5. Formatting Markdown
 
 Select **Format > Format Markdown** to remove trailing whitespace and reduce runs of blank lines throughout the document.
 Running this before sharing or exporting helps keep the document clean. Formatting also affects code blocks. If spacing or blank lines matter in a code sample, check it after formatting.
 
-### 8-5. Inserting a Table of Contents
+### 8-6. Inserting a Table of Contents
 Selecting **Format > Insert / Update TOC** automatically generates a clickable, linked table of contents based on the headings (`#` to `###` / H1 to H3) in your document.
 
 ![Image: TOC and Outlin](<./images/TOCandOutlineE.jpg>)
@@ -733,6 +764,9 @@ Key features and considerations include:
 * **No Impact on Preview or Outputs**: Line numbers will not appear in the Preview panel, preview printing, or any exported Viewers and standalone applications.
 
 This is highly useful for organizing long documents, exchanging precise editing feedback (e.g., "please correct line X"), or doing light coding.
+
+> 💡 **Jump to a specific line**
+> Tap **Edit > Go to Line...** or press **⌘G** on an external keyboard. See "8-4. Going to a Specific Line" for details.
 
 ### 9-4. Highlighting the Current Line
 Select **View > Highlight Current Line** to apply a subtle background highlight to the logical line where the cursor (input focus) is currently positioned. This feature is enabled by default.
@@ -901,6 +935,7 @@ Select **Help > Keyboard Shortcuts** to view available shortcuts.
 | Select All | ⌘A |
 | Find | ⌘F |
 | Replace | Ctrl+H |
+| Go to Line | ⌘G |
 | Cycle preview modes | ⌘⇧V |
 | Close the frontmost panel or modal | ⌘ + . or Esc |
 | Clear search highlights | Esc (when no panel or modal is open) |

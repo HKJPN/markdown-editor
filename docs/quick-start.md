@@ -56,6 +56,9 @@ Use the **DEEP** button or **View > Deep Edit Mode** to record a temporary log o
 - Mermaid diagrams
 - Format Markdown
 - Wrap Lines
+- Find (Ctrl+F / ⌘F)
+- Replace (Ctrl+H)
+- Go to Line (Ctrl+G / ⌘G)
 
 ## 5. AI Writing Assistant
 Use your browser's built-in AI for writing support, such as proofreading and clarifying text. Follow the steps below for your browser:
