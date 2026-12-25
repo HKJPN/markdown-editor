@@ -161,6 +161,18 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
    [CSS-13] RESPONSIVE & PRINT STYLES
    ========================================================================== */
 
+#goto-line{margin:auto;width:min(360px,94vw);max-height:92dvh;padding:22px;border:1px solid var(--border2);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg)}
+#goto-line::backdrop{background:rgba(0,0,0,.48)}
+#goto-line h2{font-size:17px;margin:0 0 16px}
+#goto-line label{font-size:13px;color:var(--text2)}
+#goto-input{display:block;box-sizing:border-box;width:100%;margin:6px 0;padding:9px;font:16px var(--mono);border:1px solid var(--border2);border-radius:6px;color:inherit;background:var(--bg)}
+#goto-line :focus-visible{outline:2px solid var(--accent)}
+#goto-error{color:var(--danger);font-size:13px}
+#goto-line footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#goto-line button{padding:8px 15px;border:1px solid var(--border2);border-radius:7px;color:inherit;background:var(--surface2);cursor:pointer}
+#goto-line button:last-child{background:var(--accent);color:var(--bg)}
+@media print{#goto-line,#goto-line::backdrop{display:none!important}}
+
 /* #region [CSS-01] VARIABLES & BASE SETTINGS */
 :root {
   --bg:#090b11;
@@ -1779,6 +1791,9 @@ body.zen-mode #zen-exit-btn { display: flex; }
       <div class="menu-entry" onclick="openSearchPanel('replace')">
         <span id="m-replace"></span><span class="menu-shortcut">Ctrl+H</span>
       </div>
+      <div class="menu-entry" onclick="openLineJump(true)">
+        <span id="m-jump"></span><span class="menu-shortcut" id="m-jump-key"></span>
+      </div>
     </div>
   </div>
 
@@ -2498,6 +2513,11 @@ const T = {
   confirmWordImport: isJa ? '現在の内容を破棄して Word ファイルを読み込みますか？' : 'Replace current content with the imported Word document?',
 
   findMenu:    isJa ? '検索' : 'Find',
+  jumpTitle: isJa ? '指定行へジャンプ' : 'Go to Line',
+  jumpLabel: isJa ? '行番号（1 ～ {max}）' : 'Line number (1–{max})',
+  jumpError: isJa ? '1 ～ {max} の整数を入力してください。' : 'Enter a whole number from 1 to {max}.',
+  jumpCancel: isJa ? 'キャンセル' : 'Cancel',
+  jumpGo: isJa ? '移動' : 'Go',
   replaceMenu: isJa ? '置換' : 'Replace',
   findTab:     isJa ? '検索' : 'Find',
   replaceTab:  isJa ? '置換' : 'Replace',
@@ -2676,6 +2696,7 @@ ${saveShortcuts}
 * **Ctrl+I**: 斜体
 * **Ctrl+F**: 検索
 * **Ctrl+H**: 置換
+* **${isApplePlatform ? '⌘G' : 'Ctrl+G'}**: ${this.jumpTitle}
 
 ### Tab操作
 * **Tab**: カーソル位置にタブを挿入。範囲選択中は選択行をインデント
@@ -2714,6 +2735,7 @@ ${saveShortcuts}
 * **Ctrl+I**: Italic
 * **Ctrl+F**: Find
 * **Ctrl+H**: Replace
+* **${isApplePlatform ? '⌘G' : 'Ctrl+G'}**: ${this.jumpTitle}
 
 ### Tab Operations
 * **Tab**: Insert a tab at the cursor position. When text is selected, indent the selected lines
@@ -2878,6 +2900,7 @@ if (updateIndicator) {
 }
 
 
+set('m-jump', T.jumpTitle + '...'); set('m-jump-key', isApplePlatform ? 'Cmd+G' : 'Ctrl+G');
 set('m-find', T.findMenu); set('m-replace', T.replaceMenu);
 set('export-modal-title', T.exportModalTitle); set('export-view-share-title', T.exportViewShare); set('export-standalone-apps-title', T.exportStandaloneApps);
 set('export-embed-local-images-label', T.exportEmbedLocalImages);
@@ -6237,6 +6260,7 @@ function clearPendingReplaceAllUndoRestore() {
 }
 
 function setEditorDocumentValue(value, lineEnding = detectDocumentLineEnding(value)) {
+  discardLineJump();
   ipadKeyboardTrial.documentChanged();
   clearPendingReplaceAllUndoRestore();
   documentLineEnding = normalizeDocumentLineEnding(lineEnding);
@@ -9850,6 +9874,7 @@ function buildStandaloneHtmlForExport() {
   clone.querySelectorAll('.open').forEach(el => el.classList.remove('open'));
   clone.querySelectorAll('.show').forEach(el => el.classList.remove('show'));
 
+  clone.querySelector('#goto-line')?.remove();
   const previewEl = clone.querySelector('#preview');
   if (previewEl) previewEl.innerHTML = '';
 
@@ -11098,12 +11123,15 @@ function handleOutlineNavigation(offset, headingId) {
   jumpToOffset(offset);
 }
 
-function jumpToOffset(offset) {
+function jumpToOffset(offset, knownLine) {
   editor.focus();
   editor.setSelectionRange(offset, offset);
-  const lineIndex = editor.value.substring(0, offset).split('\n').length - 1;
+  const lineIndex = knownLine ?? getLineIndexFromOffset(editor.value,offset);
+  if (knownLine !== undefined) editor.scrollLeft = backdrop.scrollLeft = 0;
   updateCurrentLineHighlight();
-  requestAnimationFrame(() => {
+  if (lineJumpFrame) cancelAnimationFrame(lineJumpFrame);
+  lineJumpFrame = requestAnimationFrame(() => {
+    lineJumpFrame = 0;
     const lineEl = backdrop.children[lineIndex];
     if (lineEl) scrollToY(lineEl.offsetTop, 0.5);
   });
@@ -12203,7 +12231,181 @@ if (printModalEl) {
   });
 }
 
+// Go to line. The native modal keeps the underlying editor inert.
+var lineJump, lineJumpFrame, lineJumpHeld;
+function lineInfo(text, caret) {
+  let total = 1, current = 1;
+  for (let i = text.indexOf('\n'); i !== -1; i = text.indexOf('\n', i + 1)) {
+    total++;
+    if (i < caret) current++;
+  }
+  return { total, current };
+}
+
+function parseJumpLine(raw, total) {
+  const digits = raw.trim().replace(/[０-９]/g, c => String(c.charCodeAt(0) - 65296));
+  if (!/^\d+$/.test(digits)) return null;
+  const n = Number(digits);
+  return Number.isSafeInteger(n) && n > 0 && n <= total ? n : null;
+}
+
+function discardLineJump() {
+  if (lineJumpFrame) cancelAnimationFrame(lineJumpFrame);
+  lineJumpFrame = 0;
+  if (lineJump) {
+    const { dialog } = lineJump;
+    lineJump = null;
+    dialog.remove();
+  }
+}
+
+function closeLineJump(move = false) {
+  const {dialog, origin, selection, scroll, preview, range} = lineJump;
+  lineJump = null;
+  dialog.close();
+  dialog.remove();
+  const target = !move && origin?.isConnected && !origin.disabled && origin.getClientRects().length &&
+    origin !== document.body && !origin.closest('.menu-item') ? origin : editor;
+  target.focus({preventScroll:true});
+  if (document.activeElement !== target) editor.focus({preventScroll:true});
+  if (move) return;
+  for (const [el,start,end,dir] of selection) {
+    if (el.isConnected && (el.selectionStart !== start || el.selectionEnd !== end || el.selectionDirection !== dir))
+      el.setSelectionRange(start,end,dir);
+  }
+  editor.scrollTo(...scroll);
+  syncEditorBackdropScroll();
+  previewWrap.scrollTo(...preview);
+  if (range && previewWrap.contains(range.commonAncestorContainer)) {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+}
+
+function openLineJump(menu = false) {
+  if (isEditorComposing || isComposing || previewFocusOpen ||
+      document.querySelector('#doc-modal.show,#export-modal.show,#print-modal.show,#update-modal.show,#rn-modal.show,#history-modal.show,#global-loader.show')) return;
+  if (lineJump) {
+    lineJump.input.focus();
+    lineJump.input.select();
+    return;
+  }
+  if (document.querySelector('dialog[open]')) return;
+  const origin = menu ? editor : document.activeElement;
+  const sel = window.getSelection();
+  const dialog = document.createElement('dialog');
+  dialog.id = 'goto-line';
+  dialog.setAttribute('aria-labelledby','goto-title');
+  dialog.setAttribute('aria-modal','true');
+  dialog.innerHTML = '<h2 id="goto-title"></h2><label for="goto-input"></label>' +
+    '<input autofocus id="goto-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="goto-error">' +
+    '<div id="goto-error" role="alert"></div><footer><button type="button"></button><button type="button"></button></footer>';
+  const input = dialog.querySelector('input');
+  const [cancel,go] = dialog.querySelectorAll('button');
+  const error = dialog.querySelector('#goto-error');
+  const state = lineJump = {
+    dialog, input, origin, composing:false,
+    selection: [...new Set([editor,origin])].filter(el => typeof el?.selectionStart === 'number')
+      .map(el => [el,el.selectionStart,el.selectionEnd,el.selectionDirection]),
+    scroll:[editor.scrollLeft,editor.scrollTop], preview:[previewWrap.scrollLeft,previewWrap.scrollTop],
+    range:sel?.rangeCount && previewWrap.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null
+  };
+  closeMenus();
+  const info = lineInfo(editor.value,editor.selectionStart);
+  function label(total) {
+    const max = total.toLocaleString('en-US');
+    dialog.querySelector('label').textContent = T.jumpLabel.replace('{max}',max);
+    return max;
+  }
+  label(info.total);
+  dialog.querySelector('h2').textContent = T.jumpTitle;
+  cancel.textContent = T.jumpCancel;
+  go.textContent = T.jumpGo;
+  input.value = String(info.current);
+  input.oninput = () => { error.textContent = ''; input.removeAttribute('aria-invalid'); };
+  input.addEventListener('compositionstart', () => { state.composing = true; });
+  input.addEventListener('compositionend', () => {
+    state.composing = false;
+    state.ending = true;
+    setTimeout(() => { state.ending = false; },0);
+  });
+  function confirmLine() {
+    if (state !== lineJump || state.composing || state.ending) return;
+    const text = editor.value;
+    const total = lineInfo(text,0).total;
+    const n = parseJumpLine(input.value,total);
+    if (!n) {
+      error.textContent = T.jumpError.replace('{max}',label(total));
+      input.setAttribute('aria-invalid','true');
+      input.focus();
+      input.select();
+      return;
+    }
+    let offset = 0;
+    for (let i = 1; i < n; i++) offset = text.indexOf('\n',offset) + 1;
+    closeLineJump(true);
+    jumpToOffset(offset,n-1);
+  }
+  cancel.onclick = () => closeLineJump();
+  go.onclick = confirmLine;
+  dialog.oncancel = e => {
+    e.preventDefault();
+    if (state === lineJump && !state.composing && !state.ending) closeLineJump();
+  };
+  dialog.onclick = e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLineJump();
+  };
+  dialog.onkeydown = e => {
+    if (e.isComposing || e.keyCode === 229 || state.composing) { e.stopPropagation(); return; }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const items = [input,cancel,go];
+      items[(items.indexOf(e.target)+(e.shiftKey ? 2 : 1))%3].focus();
+    }
+    if (state.ending && ['Escape','Enter'].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    lineJumpHeld = true;
+    if (e.target === cancel) closeLineJump();
+    else confirmLine();
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+  input.select();
+}
+
+window.addEventListener('keyup', e => { if (e.key === 'Enter') lineJumpHeld = false; });
+window.addEventListener('blur', () => { lineJumpHeld = false; });
+window.addEventListener('keydown', function handleLineJumpKey(e) {
+  const key = e.key.toLowerCase();
+  if (lineJumpHeld && key === 'enter') {
+    if (e.repeat) { e.preventDefault(); e.stopPropagation(); return; }
+    lineJumpHeld = false;
+  }
+  if (!e.ctrlKey && !e.metaKey) return;
+  const modifier = isApplePlatform ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+  if (key === 'g' && modifier && !e.shiftKey && !e.altKey) {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || isEditorComposing || isComposing || lineJump?.composing) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) openLineJump();
+  } else if (lineJump && (['s','o','f','b','i'].includes(key) || (e.ctrlKey && key === 'h') || (key === 'v' && e.shiftKey))) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+},true);
+
 const closableUiRegistry = [
+  { name:'goto-line', priority:120, isOpen:() => !!lineJump, close:() => closeLineJump() },
   {
     name: 'doc-modal',
     priority: 110,
